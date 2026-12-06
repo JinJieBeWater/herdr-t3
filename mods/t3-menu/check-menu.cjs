@@ -91,6 +91,13 @@ assert.ok(!vm.runInContext("items", context)({ tab: "pane", target: { pane: "p1"
 const block = vm.runInContext("items", context)({ tab: "pane", target: { pane: "block", terminal: "t1" } }, null).map((it) => it[0]);
 assert.ok(block.includes("Copy address") && !["Split right", "Split down", "Zoom pane", "Close pane"].some((l) => block.includes(l)), "a terminal outside a tab has no pane to split, zoom or close");
 assert.deepEqual(choose({ tab: "tab", target: { id: "b1", space: "s1" } }, "Rename"), [["tab.rename", { id: "b1" }]], "the rest is Herdr's");
+// Rename pane with the other names, Herdr asking for the name (an empty one unnames it).
+{
+  const it = vm.runInContext("items", context)({ tab: "pane", target: { pane: "p1", terminal: "t1" } }, null), at = (l) => it.find((x) => x[0] === l);
+  assert.equal(at("Rename pane")[4], at("Copy address")[4], "in the names group (menus spec)");
+}
+assert.deepEqual(choose({ tab: "pane", target: { pane: "p1", terminal: "t1" } }, "Rename pane"), [["pane.rename", { pane: "p1" }]]);
+assert.ok(!block.includes("Rename pane"), "nor rename one outside a tab");
 // New tab names its space to t3-tabs, in view or not, so the Inbox bar reads the tab as something started there (`fresh`).
 for (const active of [true, false]) {
   spaceList[0].active = active;
@@ -186,6 +193,10 @@ assert.deepEqual(choose({ tab: "space", target: { id: "s1" } }, "Close"), [["spa
   assert.deepEqual(choose({ tab: "agent", target: { address: "t1" } }, "Wake"), [["t3-tabs.wake:t1", {}]]);
   agent({ program: { key: "pi", name: "Pi", agent: true } }, { "pi.session": "x" });
   assert.ok(!labels().includes("Rename"), "Pi names the tab");
+  // A pane's given name is what the agent goes by (name.js), Pi's session included: renaming its tab would change nothing seen.
+  agent({ pane_name: "Docs", program: { key: "pi", name: "Pi", agent: true } }, { "pi.session": "x" });
+  assert.ok(labels().includes("Rename pane") && !labels().includes("Rename"), "a named pane: Rename pane, not the tab's");
+  assert.deepEqual(choose({ tab: "agent", target: { address: "t1" } }, "Rename pane"), [["pane.rename", { pane: "p1" }]]);
   agent();
   assert.deepEqual(choose({ tab: "agent", target: { address: "t1" } }, "Settle"), [["t3-tabs.settle:t1", {}]], "the agent it was opened on, in view or not");
   assert.deepEqual(choose({ tab: "agent", target: { address: "t1" } }, "Pin"), [["t3-tabs.pin:t1", {}]]);

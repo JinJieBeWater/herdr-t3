@@ -1702,6 +1702,22 @@ async function checkInbox() {
       await flush();
     }
     {
+      // A window the person can't see (minimized, covered, on another desktop) shows no list: hc isn't asked, by the poll
+      // or its fallback, until it's seen again, and then at once.
+      const f = fixture(256), run = running(), sp = f.load("t3-spaces"), asked = () => f.labelled.splice(0).filter(a => a[0] === "machine").length;
+      const fallback = cx.watches.filter(t => t.ms === 15000).at(-1);
+      sp.machinesRefreshedAt = -Infinity;
+      asked();
+      f.ui.window.visible = false;
+      fallback.fn(run);
+      sp.checkNew(run);
+      assert.equal(asked(), 0, "unseen, nothing's asked");
+      f.ui.window.visible = true;
+      sp.checkNew(run);
+      assert.equal(asked(), 1, "seen again, asked at once");
+      await flush();
+    }
+    {
       // A poll, four a second: machines() once, and where the sidebar is only when the fallback or a draw could use it.
       const f = fixture(256), sp = f.load("t3-spaces"), scope = f.scopes.get("t3-spaces"), seen = { machines: 0, layout: 0, draws: 0 };
       for (const k of ["machines", "layout"]) { const read = scope[k]; scope[k] = () => { seen[k]++; return read(); }; }

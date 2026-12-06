@@ -2,6 +2,11 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-12-05
+
+- **Rename pane** in a pane's right-click menu, as in Herdr's own layout. A name you give a pane is what cards, lists, tabs, pane headers and Go to call it, ahead of Pi's session and a named tab; an agent's menu then offers Rename pane instead of Rename. An empty name takes it away. Before, a pane named in another layout showed under its old name here.
+- With the Herdr window minimized, covered or on another desktop, the Spaces list stops asking `hc` about machines every 15 seconds, and asks once when you see it again.
+
 ## 2026-11-27
 
 - When git speaks another language (Ubuntu with a language pack), the Spaces list no longer asks again, every minute while Herdr is in front and all at once when you come back to it, whether each folder outside Git is a repo (#16). It used to understand git's "not a git repository" only in English.

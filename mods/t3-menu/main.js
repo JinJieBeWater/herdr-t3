@@ -96,7 +96,9 @@ function agentItems(address) {
       ...(inbox && a && treeStatus(own, kids) === "idle" && Number(k.turn) > 0 ? [["Mark unread", `t3-tabs.unread:${address}`, {}]] : []),
     ],
     [
-      ...(rename ? [[tabLeads >= 2 ? "Rename tab" : "Rename", "tab.rename", { id: a.tab }]] : []),
+      // A named pane names the agent (name.js): its tab's name wouldn't show.
+      ...(a?.pane_name ? [["Rename pane", "pane.rename", { pane: a.pane }]]
+        : rename ? [[tabLeads >= 2 ? "Rename tab" : "Rename", "tab.rename", { id: a.tab }]] : []),
       ["Copy address", "copy", { text: address }],
       ...(parent ? [[`Send back to ${parent.name || parent.address}`, "terminal.park", { terminal: address }]] : []),
     ],
@@ -134,6 +136,7 @@ function items(p, git) {
             ]
           : [],
         [
+          ...(tabbed ? [["Rename pane", "pane.rename", { pane: tg.pane }]] : []),
           ...(term ? [["Copy address", "copy", { text: term.address }]] : []),
           ...(term
             ? [

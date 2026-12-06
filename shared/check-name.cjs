@@ -173,4 +173,14 @@ assert.equal(modStatus(review), null);
 sharedValues["review-pane.status"] = { b: "blocked" };
 assert.equal(modStatus(review), "blocked");
 
+// A name someone gave the pane (pane.rename) beats every other, Pi's session and a named tab included: agents carry it as
+// pane_name, panes as name. A terminal's own `name` (hc) isn't one.
+terms[0].labels["pi.session"] = "Fix login";
+assert.equal(named({ ...pane, name: "Docs" }), "Docs", "a pane's given name beats Pi's session");
+assert.equal(named({ address: "t2", tab: "b", title: "pi", program, status: "working", pane_name: "Docs" }), "Docs", "an agent carries its pane's name");
+assert.equal(named({ address: "t2", tab: "b", title: "pi", program, status: "working", pane_name: null }), "Fix login", "an unnamed pane changes nothing");
+delete terms[0].labels["pi.session"];
+assert.equal(named({ ...review, name: "Notes" }), "Notes", "a mod pane's given name beats its mod's title");
+assert.equal(named({ address: "t3", title: "zsh", program: shell.program, name: "t3" }), "zsh", "a terminal's own name is not a given one");
+
 console.log("ok: one name for a terminal everywhere, from the lists its caller already read.");
