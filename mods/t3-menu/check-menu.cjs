@@ -177,7 +177,7 @@ assert.deepEqual(choose({ tab: "space", target: { id: "s1" } }, "Close"), [["spa
   agent({ status: "idle" }, { snoozed: String(Date.now() + 3600000) });
   assert.deepEqual(labels().slice(0, 4), ["Pin", "Settle", "Wake", "Mark unread"], "snoozed idle agent offers Mark unread after Wake");
   list = "lists";
-  assert.ok(!labels().includes("Mark unread"), "Lists mode hides Mark unread (docs/adr/0002)");
+  assert.ok(!labels().includes("Mark unread"), "Lists mode hides Mark unread");
   list = "inbox";
   agent({}, { settled: "1:2" });
   assert.ok(labels().includes("Un-settle"), "settled since its last turn");
@@ -196,7 +196,7 @@ assert.deepEqual(choose({ tab: "space", target: { id: "s1" } }, "Close"), [["spa
   assert.deepEqual(choose({ tab: "agent", target: { address: "t1" } }, "Unpin"), [["t3-tabs.unpin:t1", {}]], "Unpin with its Undo");
   delete state["t3.pins"];
   list = "lists";
-  assert.deepEqual(labels(), ["Pin", "Rename", "Copy address", "Close pane"], "Settle and Snooze are the Inbox's (docs/adr/0002)");
+  assert.deepEqual(labels(), ["Pin", "Rename", "Copy address", "Close pane"], "Settle and Snooze are the Inbox's");
   list = "inbox";
   // A sub-agent kept in the tab beside its parent: no pin or rename of its own, and it can go back.
   agentList = [{ address: "t1", pane: "p1", tab: "b1", status: "working" }, { address: "t2", pane: "p2", tab: "b1", status: "done", focused: true }];

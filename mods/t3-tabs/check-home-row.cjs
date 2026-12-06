@@ -1,4 +1,4 @@
-// The Home row (t3-tabs part "home", `home-row` in the layout's `work-home` branch, docs/adr/0021): Home's `background`, and
+// The Home row (t3-tabs part "home", `home-row` in the layout's `work-home` branch): Home's `background`, and
 // when Home is the wallpaper, the part of its shown picture over the row, so Home reads as one picture up to the window's top.
 // With the sidebar hidden: its toggle alone, and an Undo notice on a `chrome` pill; window buttons of the layout's own.
 const assert = require("node:assert/strict");

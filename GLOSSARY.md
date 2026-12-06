@@ -78,7 +78,7 @@ _Avoid_: 稍后提醒、mute
 _Avoid_: dashboard、首页
 
 **Settings**（布局设置）：
-布局自己的设置页，和 Herdr 的 Settings 分开；只收因人而异的偏好（见 ADR 0009）。
+布局自己的设置页，和 Herdr 的 Settings 分开；只收因人而异的偏好。
 _Avoid_: preferences、config、T3 settings
 
 **Go to**：

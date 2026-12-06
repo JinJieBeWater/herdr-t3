@@ -70,7 +70,7 @@
 
 ## 按钮
 
-按钮一律用 `shared/button.js` 的 `button()` 画，对照 T3 `ui/button.tsx`；为什么按钮例外于规则 2，见 [ADR 0016](../adr/0016-buttons-share-one-helper.md)。颜色只从这张表取，`accent` 不做按钮的底（它是焦点环和强调文字的色），`accent_foreground` 只配 `accent` 底的非按钮元素（`check.sh` 查）。
+按钮一律用 `shared/button.js` 的 `button()` 画，对照 T3 `ui/button.tsx`。颜色只从这张表取，`accent` 不做按钮的底（它是焦点环和强调文字的色），`accent_foreground` 只配 `accent` 底的非按钮元素（`check.sh` 查）。
 
 | variant | T3 | 静止 | 悬停 | on（按下、弹层开着） |
 | --- | --- | --- | --- | --- |
@@ -114,9 +114,9 @@
 
 ## 有意不同
 
-有意保留，不要改回 T3（见 [ADR 0002](../adr/0002-inbox-rules-stay-in-inbox.md) 和 [ADR 0004](../adr/0004-putting-away-lands-on-home.md)）：
+有意保留，不要改回 T3：
 
-- Lists 的终端标签名字很短时最小 96px，末尾留一格 16 放状态标记，没有状态也留着，宽度不随状态变；悬停时 × 照 T3 盖住左端图标，状态标记不被盖住。Inbox 右侧的工具标签不显示状态（ADR 0002），不留末尾那格，按内容收紧、不设最小宽度。两条标签栏的标签由 `shared/tab.js` 画。
+- Lists 的终端标签名字很短时最小 96px，末尾留一格 16 放状态标记，没有状态也留着，宽度不随状态变；悬停时 × 照 T3 盖住左端图标，状态标记不被盖住。Inbox 右侧的工具标签不显示状态，不留末尾那格，按内容收紧、不设最小宽度。两条标签栏的标签由 `shared/tab.js` 画。
 - 确认框的执行按钮照 Actions 编辑器的 Delete：`raised` 底、`ansi1` 文字，写出动作；底部 bare。T3 的红色实心按钮在浅色调主题里是一块粉色，和布局别处不搭。
 - 收起当前查看的 agent 后回 Home，不跳到下一张。
 - `cmd-]` 在 Lists 下也走折叠的组。

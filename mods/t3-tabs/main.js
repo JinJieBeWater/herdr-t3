@@ -37,7 +37,7 @@ const TAB_GAP = 4;
 const TAB_FLOOR = 144, TAB_ACTIVE = 240, TAB_MIN = 96;
 // A tab around its name: padding, the icon's slot (× covers it hovered, tab.js), the gaps and the end slot its status mark keeps.
 const TAB_CHROME = 51;
-// With the Inbox, the tools at the right hug their icon and name: they have no status mark (docs/adr/0002), so no end slot.
+// With the Inbox, the tools at the right hug their icon and name: they have no status mark, so no end slot.
 const SNUG_CHROME = 32;
 // A zoomed tab's pane segment around its name: a tab's padding, icon slot and gap, with no ×. The rule between the Inbox's groups.
 const SEG_CHROME = 32, RULE_W = 9;
@@ -119,7 +119,7 @@ export default class Tabs extends View {
         if (command === "sidebar") this.switchSidebar();
         else if (command === "toggle-sidebar") this.toggleSidebar();
         else if (command === "settle") await this.settle(cx);
-        // The space panel (docs/adr/0017), keyed as VS Code's: a surface opens on it, or puts away the panel showing it; `panel` keeps it as it was.
+        // The space panel, keyed as VS Code's: a surface opens on it, or puts away the panel showing it; `panel` keeps it as it was.
         else if (command === "files") togglePanel("files");
         else if (command === "review") {
           const p = panelState(), sp = spaces().find(s => s.active);
@@ -156,7 +156,7 @@ export default class Tabs extends View {
 
   // `given`: an agent's menu names it; the key takes the agent in view.
   async settle(cx, given = null) {
-    // Settle is the Inbox's: Lists has no Settled to put it in (docs/adr/0002).
+    // Settle is the Inbox's: Lists has no Settled to put it in.
     // At Home the key has nothing in view to settle, and Undo has its own key, as T3's; a menu still names its agent.
     if ((!given && this.navigation.atHome) || sidebarParts(layout()).stack?.active === "lists") return;
     const f = { ...focused() }, ps = panes(), p = ps.find(p => p.pane === f.pane), every = agents(), all = terminals();
@@ -195,7 +195,7 @@ export default class Tabs extends View {
   }
 
   // `<address>:<wake ms>`, as an Inbox card's Snooze: the label, an Undo that wakes it, and the agent in view put away as Settle
-  // puts it. Snooze is the Inbox's (docs/adr/0002). A time gone by is refused, as the card refuses it.
+  // puts it. Snooze is the Inbox's. A time gone by is refused, as the card refuses it.
   async snooze(arg, cx) {
     const i = arg.lastIndexOf(":"), address = arg.slice(0, i), at = Number(arg.slice(i + 1));
     if (!(at > Date.now())) return notify({ title: "Couldn't snooze the agent", body: "That time has passed. Choose another.", level: "warning" });
@@ -222,7 +222,7 @@ export default class Tabs extends View {
     return true;
   }
 
-  // Mark unread is the Inbox's (docs/adr/0002): puts an idle agent back to Done in place by rolling `herdr.seen` back a turn.
+  // Mark unread is the Inbox's: puts an idle agent back to Done in place by rolling `herdr.seen` back a turn.
   async unread(address) {
     if (sidebarParts(layout()).stack?.active === "lists") return;
     const every = agents(), all = terminals(), a = every.find(a => a.address === address), k = all.find(k => k.address === address);
@@ -266,7 +266,7 @@ export default class Tabs extends View {
   }
 
   // With the sidebar hidden the row holds only its toggle, where the brand bar has it, as T3's collapsed sidebar leaves its trigger.
-  // How agents are doing is the sidebar's and Herdr's notice's to show, so the row says none of it (docs/adr/0010).
+  // How agents are doing is the sidebar's and Herdr's notice's to show, so the row says none of it.
   sidebarToggle(t, stopPress) {
     return tip(this, t, "sidebar-toggle", "Show sidebar", stop(this, t, "sidebar-toggle", drawButton(t, "sidebar-toggle", {
       size: "sm", icon: "mods/t3-tabs/icons/panel-left.svg", label: "Show sidebar", hot: this.hot === "sidebar-toggle" })
@@ -306,7 +306,7 @@ export default class Tabs extends View {
   // At Home the bar has nothing to show, so its row folds to the panes' gap, unless the sidebar is hidden (it holds the toggle and the
   // macOS window buttons) or the bar has its own window buttons. Run on layout clicks, so it corrects the row whatever left it so.
   // Home's pane shows in `home-main`, a frame with no header, since a blank one still takes 28px; a Home of one mod's pane is the
-  // whole right side, `work-home` (docs/adr/0021). `work-away` keeps its row and frame set for Home, so leaving changes only the branch.
+  // whole right side, `work-home`. `work-away` keeps its row and frame set for Home, so leaving changes only the branch.
   fitRow(w, atHome, force = false, hidden = null) {
     const root = layout(), row = layoutNode(root, "tabs-row"), work = layoutNode(root, "work-main"), stack = layoutNode(root, "work-view");
     const branch = atHome && homeWhole(shared(KEY.home)) ? "work-home" : "work-away";
@@ -464,7 +464,7 @@ export default class Tabs extends View {
       const status = inbox ? null : statusOf(c);
       const glyph = programIcon(program, 12, t.muted) ?? svg("mods/t3-tabs/icons/terminal.svg").size(12).text_color(t.muted);
       // Shared with the panel's tabs (tab.js); the drag, double-click rename and the click that selects are the bar's own.
-      // A Lists tab keeps its end slot for its status, so its width doesn't move with it; the Inbox's tools have none (docs/adr/0002).
+      // A Lists tab keeps its end slot for its status, so its width doesn't move with it; the Inbox's tools have none.
       return tab(this, t, `tab-${c.id}`, { mod: "mods/t3-tabs", label: name, icon: glyph, active: c.active, width: widths.get(c.id), mark: status && statusMark("mods/t3-tabs", t, status, 14),
         slot: !ctx, closeLabel: "Close tab", closeAction: c.active ? "t3-tabs.close-tab" : undefined, quiet: this.pressed !== null,
         close: () => run(`t3-tabs.close-tab:${c.id}`), menu: (cx) => openMenu(this, "tab", { id: c.id, space: space.id }, cx), enter: () => run("tab.select", { id: c.id }),

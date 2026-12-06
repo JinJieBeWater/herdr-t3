@@ -1,6 +1,6 @@
 # Space panel
 
-The right-hand space panel's head (`t3-chrome` `part:"panel"`), its surface tabs, empty page and tab lifecycle. Files and Review pages have their own specs, [files](files.md) and [review](review.md). Decisions: [ADR 0017](../../adr/0017-space-panel-surfaces.md); stored state: [storage](../storage.md) (`t3.panels`). Shared sizes are in [t3-tokens](../t3-tokens.md).
+The right-hand space panel's head (`t3-chrome` `part:"panel"`), its surface tabs, empty page and tab lifecycle. Files and Review pages have their own specs, [files](files.md) and [review](review.md). Stored state: [storage](../storage.md) (`t3.panels`). Shared sizes are in [t3-tokens](../t3-tokens.md).
 
 Sources: T3 `09a54f01` `RightPanelTabs.tsx`, `ui/panel-tab-close-button.tsx`, `RightPanelEmptyState`.
 

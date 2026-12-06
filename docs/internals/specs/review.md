@@ -1,6 +1,6 @@
 # Review
 
-The optional Review page (`extras/mods/review`, for the pulls.review fork): toolbar, range and base menus, group tabs, tree, diff text and refresh. The [RECIPE](../../../RECIPE.md) says what Review does; decisions are ADRs [0013](../../adr/0013-space-panel-pages-share-one-frame.md), [0014](../../adr/0014-review-groups-filter-the-tree.md) and [0017](../../adr/0017-space-panel-surfaces.md); which repository it reads is in [space-panel](space-panel.md#which-repository-review-reads); the tree row is Files' ([files](files.md#tree-rows)). Shared sizes are in [t3-tokens](../t3-tokens.md).
+The optional Review page (`extras/mods/review`, for the pulls.review fork): toolbar, range and base menus, group tabs, tree, diff text and refresh. The [RECIPE](../../../RECIPE.md) says what Review does; which repository it reads is in [space-panel](space-panel.md#which-repository-review-reads); the tree row is Files' ([files](files.md#tree-rows)). Shared sizes are in [t3-tokens](../t3-tokens.md).
 
 ## Toolbar
 

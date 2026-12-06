@@ -160,7 +160,7 @@ export default class Pane extends View {
     const t = theme();
     if (props()?.kids) return this.kidsMenu(t);
     const ps = panes(), p = ps.find((q) => q.pane === props()?.pane), sp = p && spaces();
-    // Home has no header, mod or shell (docs/adr/0005): nothing to split, zoom or close, and Home itself tells where this is.
+    // Home has no header, mod or shell: nothing to split, zoom or close, and Home itself tells where this is.
     if (!p || sp.find((s) => s.id === shared(KEY.home))?.tabs.some((c) => c.id === p.tab)) return div();
     const every = agents(), all = terminals(), named = namer({ terminals: all, spaces: sp, agents: every })(p);
     const pic = programIcon(programOf(p), 14, t.muted);

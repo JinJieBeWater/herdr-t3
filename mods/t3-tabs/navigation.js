@@ -32,7 +32,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
   let renaming = false, going, inView, wasHome, unread, focusWas, zoomOff, asking, settingsOpen;
   let tabAnswer, tabAskSerial = 0, cleanupAnswer, cleanupSerial = 0, cleanupScanSerial = 0;
   const inboxShown = () => sidebarParts(layout()).stack?.active === "inbox";
-  // The Inbox's ways with attention hold unless Lists is the mode (docs/adr/0002).
+  // The Inbox's ways with attention hold unless Lists is the mode.
   const listsShown = () => sidebarParts(layout()).stack?.active === "lists";
   const nameOf = (c, lead, name) => c.named ? c.name : lead ? name(lead) : "Terminal";
 
@@ -56,7 +56,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     if (found) setShared(KEY.home, found.id);
   }
   const atHome = (all = spaces()) => Boolean(knownHome(all)?.active);
-  // The one mod Home is (t3.settings, docs/adr/0005); null: a shell in the home folder.
+  // The one mod Home is (t3.settings); null: a shell in the home folder.
   const homeMod = () => t3Settings().homeMod;
   const fill = () => homeMod() ? { mod: homeMod() } : {};
   // spaces() catches up a frame or so after a command, so each step waits to see the one before.
@@ -348,7 +348,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     run("pane.close", { pane });
   }
 
-  // Home is one thing alone (docs/adr/0005): its own tab, a lone pane that is the setting's mod or, set so, a shell. Another mod
+  // Home is one thing alone: its own tab, a lone pane that is the setting's mod or, set so, a shell. Another mod
   // there, or an idle shell when a mod is wanted, gives way to it; a shell busy with something else keeps its tab, and Home
   // gets a new one.
   async function refitHome(go) {
@@ -394,7 +394,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     const space = spaces().find(s => s.active);
     // Out of view, closing it moves nothing.
     if (atHome() || !space?.tabs.find(c => c.id === id)?.active) return;
-    // With the Inbox, the agent in view lands on Home (docs/adr/0004), the space's last tab too: Herdr would show another
+    // With the Inbox, the agent in view lands on Home, the space's last tab too: Herdr would show another
     // space's tab. In Lists it goes back as any tab does.
     if (!listsShown() && agents().some(a => a.tab === id)) return goHome(cx);
     // A space's last tab takes the space, and Herdr may still ask.
@@ -429,7 +429,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     const all = spaces(), ps = panes(), every = agents();
     knowHome(all);
     // An agent started in Home (in its shell) makes that space an ordinary one, named for its folder, where it is: nothing
-    // moves, so nothing flickers. Going Home next makes a new Home (docs/adr/0005).
+    // moves, so nothing flickers. Going Home next makes a new Home.
     const homeSpace = knownHome(all);
     if (homeSpace && every.some(a => homeSpace.tabs.some(c => c.id === a.tab))) {
       released.add(homeSpace.id);
@@ -535,7 +535,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
   }
 
   // A snooze ends on a failure in its tree or a new turn given in view, as the Inbox ends it; here too, in either sidebar,
-  // as the Inbox copy may not have started (docs/adr/0003). Seeing it once it has woken stays the Inbox's: Woke is its mark.
+  // as the Inbox copy may not have started. Seeing it once it has woken stays the Inbox's: Woke is its mark.
   function endSnoozes(terms, every, viewing, byAddress = new Map(terms.map(k => [k.address, k])), byAgent = new Map(every.map(a => [a.address, a]))) {
     for (const addr of waking.keys()) if (!byAddress.has(addr)) waking.delete(addr);
     const was = states, active = window()?.active, now = Date.now();

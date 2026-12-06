@@ -1574,7 +1574,7 @@ async function checkInbox() {
   const endKeys = () => keysOf(end, "tabs-end");
   assert.deepEqual(endKeys(), ["tip-tab-new"]);
   assert.deepEqual(keysOf(win, "window-end"), ["tip-minimize", "tip-maximize", "tip-close-window"], "the window's buttons stay last, after Details");
-  // The layout owns the only toggle, even with the Review extension installed (ADR 0017).
+  // The layout owns the only toggle, even with the Review extension installed.
   f.slots.panel = { id: "panel", hidden: true, children: [{ id: "panel-body", active: "files", children: [{ id: "files" }] }] };
   const toggleLast = ["tip-panel-toggle", "tip-minimize", "tip-maximize", "tip-close-window"];
   assert.deepEqual([endKeys(), keysOf(win, "window-end")], [["tip-tab-new"], toggleLast]);

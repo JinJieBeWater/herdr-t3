@@ -2752,7 +2752,7 @@ test("1000ms timer skips compute in Lists mode, clears agentOrder, and gates clo
   assert.equal(f.mod.agentOrder, null, "Lists mode clears agentOrder");
   assert.equal(f.notified, false, "Lists mode does not notify for clockAt");
 
-  // In Inbox mode while sidebar hidden: runs compute(cx) (ADR 0003), skips clockAt notify.
+  // In Inbox mode while sidebar hidden: runs compute(cx), skips clockAt notify.
   f.mode = "inbox";
   f.hidden = true;
   tick1s(4000);

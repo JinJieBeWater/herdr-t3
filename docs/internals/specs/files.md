@@ -1,6 +1,6 @@
 # Files
 
-The Files surface (`t3-files`): header, tree, search, menus, reading limits and the host facts it relies on. The tree row is shared with Review. The [RECIPE](../../../RECIPE.md) says what Files does; the decision is [ADR 0018](../../adr/0018-files-follow-t3-surfaces.md); tabs and their lifecycle are in [space-panel](space-panel.md). Shared sizes are in [t3-tokens](../t3-tokens.md).
+The Files surface (`t3-files`): header, tree, search, menus, reading limits and the host facts it relies on. The tree row is shared with Review. The [RECIPE](../../../RECIPE.md) says what Files does; tabs and their lifecycle are in [space-panel](space-panel.md). Shared sizes are in [t3-tokens](../t3-tokens.md).
 
 Sources: T3 `09a54f01` `files/fileSurfaceChrome.tsx`, `FileBrowserPanel.tsx`, `FileBreadcrumbs.tsx`, Pierre `style.js`.
 

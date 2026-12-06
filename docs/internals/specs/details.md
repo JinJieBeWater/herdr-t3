@@ -1,6 +1,6 @@
 # Details popup
 
-The Details popup (`t3-actions`, `cmd-shift-b`) and its Review row: geometry, rows, menus and edge rules. The [RECIPE](../../../RECIPE.md) says what it holds; the decision is [ADR 0019](../../adr/0019-details-popup.md); its button sits in the tab bar's [top-right group](tab-bar.md#top-right-group). Shared sizes are in [t3-tokens](../t3-tokens.md).
+The Details popup (`t3-actions`, `cmd-shift-b`) and its Review row: geometry, rows, menus and edge rules. The [RECIPE](../../../RECIPE.md) says what it holds; its button sits in the tab bar's [top-right group](tab-bar.md#top-right-group). Shared sizes are in [t3-tokens](../t3-tokens.md).
 
 Sources: T3 `09a54f01` `chat/threadDetailsPanelStyles.ts`, `ThreadDetailsSection.tsx`, `threadDetailsCardLayout.ts`.
 

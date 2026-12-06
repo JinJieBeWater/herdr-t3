@@ -1,6 +1,6 @@
 # Tab bar
 
-Geometry, constants and edge rules of the 40px tab row (`t3-tabs`, plus the `actions` and `window-end` blocks), tab navigation and close safety. The [RECIPE](../../../RECIPE.md) says what the bar shows; shared sizes are in [t3-tokens](../t3-tokens.md); why the Inbox bar follows the agent is [ADR 0010](../../adr/0010-inbox-tab-bar-follows-the-agent.md).
+Geometry, constants and edge rules of the 40px tab row (`t3-tabs`, plus the `actions` and `window-end` blocks), tab navigation and close safety. The [RECIPE](../../../RECIPE.md) says what the bar shows; shared sizes are in [t3-tokens](../t3-tokens.md).
 
 ## Lists tabs
 
@@ -46,7 +46,7 @@ The bar and the Inbox share one rule (`navigation.js` `inViewAgent`), recomputed
 - The row starts at `toggleLeft` (`shared/sidebar.js`), the brand bar's own inset, so the sidebar toggle stays on the same screen points shown or hidden ([sidebar](sidebar.md#brand-bar)). Outside macOS's window buttons that is 8.
 - Then the toggle, `Show sidebar`: a 28 ghost `sm` icon button, nothing else. It says nothing of the agents (no counts or marks): their state is the sidebar's, and Herdr's own notice says when one needs the person. It carries 4 on its right, so what follows is a group's 8 away (t3-tokens P3).
 - That 8 is the brand bar's from the same toggle to Herdr's tile ([sidebar](sidebar.md#brand-bar), `BRAND_GAP`): in Inbox, hiding the sidebar puts the breadcrumb's 14px space mark where the 16px tile was, left edges together: the sidebar has one gap between icons.
-- Nothing else before the tabs or the breadcrumb: no brand, as T3's collapsed sidebar leaves only its trigger (Home is `cmd-shift-h`, or the brand bar once shown), at Home or away, in Inbox or Lists: no Inbox cards, no blocked agents ([ADR 0010](../../adr/0010-inbox-tab-bar-follows-the-agent.md)). `check-hidden-row.cjs` holds it.
+- Nothing else before the tabs or the breadcrumb: no brand, as T3's collapsed sidebar leaves only its trigger (Home is `cmd-shift-h`, or the brand bar once shown), at Home or away, in Inbox or Lists: no Inbox cards, no blocked agents. `check-hidden-row.cjs` holds it.
 
 ## Home row
 
@@ -114,7 +114,7 @@ Shaped as T3 `chat/PanelLayoutControls.tsx`: 28×28 ghost `sm` buttons, 16px `sq
 - `Close terminal "<name>"?` with `This stops the running process and clears its history.` Several programs: a plural title and a list of names. A tab's lone pane uses the tab's name.
 - A tab close covers the terminal identities in that tab and whether closing it also closes its space. Check that scope when accepting the answer and again after any wait to land elsewhere. A new terminal or a newly last tab needs a fresh answer, with the space consequence shown if it applies. The same or smaller scope can close on the existing answer.
 - Enter confirms, Esc cancels. The space's last pane uses Herdr's own Close space. Direct `tab.close` / `pane.close`, palette included, stay native: the palette lists only Herdr's commands, so it can't reach the layout's close.
-- Unlike T3, which asks before closing any terminal (`confirmTerminalClose`) and has a setting to stop asking, a bare shell closes at once and there is no setting: asking about a shell is noise, and turning the question off for running programs isn't a preference worth a switch ([ADR 0009](../../adr/0009-settings-hold-real-preferences.md)).
+- Unlike T3, which asks before closing any terminal (`confirmTerminalClose`) and has a setting to stop asking, a bare shell closes at once and there is no setting: asking about a shell is noise, and turning the question off for running programs isn't a preference worth a switch.
 
 ## t3-tabs commands
 

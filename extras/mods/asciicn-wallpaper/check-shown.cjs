@@ -1,5 +1,5 @@
 // What Home shows, said under the layout's `t3.homeShown` (docs/internals/storage.md) for the Home row above it to draw its
-// part (docs/adr/0021): the layer drawn, not the one still loading; its place in Home's px; written only when it changes.
+// part: the layer drawn, not the one still loading; its place in Home's px; written only when it changes.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const { existsSync } = require("node:fs");

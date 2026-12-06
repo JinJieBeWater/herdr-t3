@@ -60,7 +60,7 @@ Herdr 0.1.15 起普通滚动区可用 `track_scroll(handle)` 和 `ScrollHandle.s
 
 导航列不用宿主 `h_resizable`：它按 id 留各块大小并随页面等比缩放，面板变宽时会先错误缩放一帧再弹回。共用 `shared/nav-column.js` 自绘边缘，拖动只改本页、释放才保存。`holdWidth` 共用算法但每页独立状态：宽稳定 300ms 后重排；Files 在此之前固定旧 Editor 宽并裁切，Review 保留旧折行列数。Editor 的 soft wrap 配置创建时取，切换后绘制外重建。Files 超过 16KB 的文件被改写或切换 Wrap 时先建纯文本 Editor，着色由 `colorLater` 的 `cx.timer.after` 换上：每次推迟换一个 stamp，旧计时器到点即作废；到点时文件不在显示就不换，等 render 看到仍未着色再排一次，所以隐藏的页面不着色。Files/Review 刷新与缓存生命周期由 storage 定义。
 
-Herdr 0.1.16 的 `watchFolder()` 返回可取消的 Promise（`FolderWatch.cancel()`）：取消以空数组结束本次等待，只释放这个调用，不影响同目录的其他订阅者。Spaces 为每个本地仓库保留 token 和当前未决等待；仓库无人使用或视图关闭时移除 token 并取消，迟到 Git 读取不发布已离开的仓库。独立 Review 栏在当前目录变化或关闭时同样释放；旧事件即使正在 `check-ignore` 里等待，也不能修改新 token 的状态。Spaces 另有 60 秒前台补偿，独立 Review 栏 10 秒；T3 的 toggle 模式不启动计数监听。Files／Review 面板按 ADR 0015 轮询；改成事件刷新要另行验证。
+Herdr 0.1.16 的 `watchFolder()` 返回可取消的 Promise（`FolderWatch.cancel()`）：取消以空数组结束本次等待，只释放这个调用，不影响同目录的其他订阅者。Spaces 为每个本地仓库保留 token 和当前未决等待；仓库无人使用或视图关闭时移除 token 并取消，迟到 Git 读取不发布已离开的仓库。独立 Review 栏在当前目录变化或关闭时同样释放；旧事件即使正在 `check-ignore` 里等待，也不能修改新 token 的状态。Spaces 另有 60 秒前台补偿，独立 Review 栏 10 秒；T3 的 toggle 模式不启动计数监听。Files／Review 面板靠轮询刷新；改成事件刷新要另行验证。
 
 ## 外部关闭与未读补偿
 

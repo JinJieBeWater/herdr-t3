@@ -1,5 +1,5 @@
 // With the sidebar hidden the tab row starts with its toggle, where the brand bar has it, then the tabs, as T3's collapsed
-// sidebar leaves only its trigger. It says nothing of the agents, in either mode: that's the sidebar's and Herdr's notice's (docs/adr/0010).
+// sidebar leaves only its trigger. It says nothing of the agents, in either mode: that's the sidebar's and Herdr's notice's.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -47,7 +47,7 @@ function load(dir) {
 }
 const bar = load(__dirname);
 
-// The Inbox shown once this run, so nothing waits on it starting (docs/adr/0003); then hidden again.
+// The Inbox shown once this run, so nothing waits on it starting; then hidden again.
 hidden = false; bar.render(); hidden = true;
 
 // Nothing of the agents in the row: no cards, no "nothing needs you", no blocked group.

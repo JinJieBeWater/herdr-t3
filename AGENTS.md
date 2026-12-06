@@ -31,7 +31,7 @@ The most common defect is a change that works where you tried it and is missing 
 - **Entry points.** A behaviour reachable from a menu, the breadcrumb or a key (`keys.json`) changes in all of them. Herdr's palette lists only Herdr's own commands, so a mod's command has no palette entry.
 - **Mods.** A `shared/` change reaches every mod `scripts/sync.sh` copies it into, `extras/` included, and the standalone `herdr-t3-inbox`, `herdr-t3-actions` and `herdr-pulls-review`.
 - **Machines.** A Space can be on this machine or one reached over ssh (`machine: null` is local).
-- **Sidebar states.** Shown or hidden ([ADR 0003](docs/adr/0003-hidden-sidebar-keeps-working.md)), showing Inbox or Lists.
+- **Sidebar states.** Shown or hidden, showing Inbox or Lists.
 - **Reverse states.** A way in gets a way out and a way to see the state, as Pin has Unpin and Undo. A one-way door is a bug.
 
 ## Behaviour
@@ -69,7 +69,7 @@ The most common defect is a change that works where you tried it and is missing 
 Two audiences, two sets:
 
 - **Using the layout**: the READMEs, the changelogs and `docs/user/`. They say what the person sees and does, and link only to each other. `docs/user/` gives each feature what it does, how to start and what is unintuitive, not every button, icon or state; a UI tweak needs no entry there.
-- **Working on it**: this file, `GLOSSARY.md`, `docs/adr/` and `docs/internals/`. Rules we hold ourselves to, trade-offs and implementation notes go here.
+- **Working on it**: this file, `GLOSSARY.md` and `docs/internals/`. Rules we hold ourselves to, trade-offs and implementation notes go here.
 
 Most changes need no `docs/internals/` change. Before adding a paragraph, ask what a maintainer would get wrong without it; if reading the code answers that, leave it out. No feature lists, field catalogues, control-flow narration or change summaries. When a documented rule or constraint changes, rewrite or remove the affected text instead of appending the new account.
 
@@ -85,7 +85,7 @@ Most changes need no `docs/internals/` change. Before adding a paragraph, ask wh
 
 ## Plans and scratch
 
-Specs, plans, research notes and agent scratch stay out of git; `docs/ryugi/` and `.ryugi/` are ignored only by this clone's `.git/info/exclude`. The commit is the implementation record, and an ADR records a decision that outlives it.
+Specs, plans, research notes and agent scratch stay out of git; `docs/ryugi/` and `.ryugi/` are ignored only by this clone's `.git/info/exclude`. The commit is the implementation record; the code is the truth for what the layout does.
 
 ## Taste
 
@@ -95,7 +95,7 @@ Default to no comment. Write one only for a constraint, a Herdr quirk or an inva
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the root. Before working in an area, read the ADRs that touch it. Name domain concepts with the glossary's terms; when your output contradicts an ADR, say which one and why it's worth reopening.
+Single-context: `GLOSSARY.md` at the root. Name domain concepts with its terms.
 
 ### Demo window
 

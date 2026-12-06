@@ -491,7 +491,7 @@ async function checkMenuAtHome() {
   assert.deepEqual(did(), [["t0 settled="], [["agent.focus", { terminal: "t0" }]]], "its Undo at Home goes back to it");
 }
 
-// Mark unread (t3-tabs.unread:<address>) works even with the sidebar hidden (ADR 0003), stays Inbox-only (ADR 0002),
+// Mark unread (t3-tabs.unread:<address>) works even with the sidebar hidden, stays Inbox-only,
 // and puts an idle agent back to Done in place without switching routes (whether in view or in the background).
 async function checkUnread() {
   const setup = () => {
@@ -532,7 +532,7 @@ async function checkUnread() {
     const { f, a, k, send, did } = setup();
     f.slots.lists.active = "lists";
     await send("unread:t0");
-    assert.deepEqual(did(), [[], []], "Lists mode ignores Mark unread (ADR 0002)");
+    assert.deepEqual(did(), [[], []], "Lists mode ignores Mark unread");
     f.slots.lists.active = "inbox";
 
     for (const status of ["working", "blocked", "done"]) {

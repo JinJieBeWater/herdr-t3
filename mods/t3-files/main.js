@@ -1,4 +1,4 @@
-// The space panel's Files view (docs/adr/0017): the active space's folder, read-only, the picked file beside its tree.
+// The space panel's Files view: the active space's folder, read-only, the picked file beside its tree.
 // One copy serves every space, here or on another machine, each one's state kept by its id.
 import { View, div, svg, image } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Editor, EditorState, TextView } from "gpui-base";

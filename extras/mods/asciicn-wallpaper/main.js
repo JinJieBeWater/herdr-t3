@@ -453,7 +453,7 @@ export default class Wallpaper extends View {
     return [this.held && layer(at(this.held)), path && !ready && this.probe(path, "wallpaper-probe")].filter(Boolean);
   }
 
-  // What Home shows, for the Home row above it to draw its part (t3-tabs, docs/adr/0021): the layer drawn, in Home's px from
+  // What Home shows, for the Home row above it to draw its part (t3-tabs): the layer drawn, in Home's px from
   // Home's top-right, under the layout's key (docs/internals/storage.md). Written only when it changes: every mod redraws on it.
   // Only by the copy the row reads, Home shown and its tab this one pane: a pane mod can't tell its own pane, so two copies
   // (a split Home, a wallpaper in another tab) would each write their own framing and redraw each other without end.
