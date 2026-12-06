@@ -38,7 +38,7 @@ Apply 未能完成时，卡片保持打开，底部写明原因：处理后再�
 
 你的画是 `~/.config/herdr-app/asciicn-wallpaper/` 里的 `.ans` 文件，即由你的图片画成的画。从别的 Herdr 复制进去的不经预览直接出现在切换器里，铺满 Home；在那里修改的会重新绘制，构图保留。其他 `.ans`（比如从 asciicn Studio 导出的）不显示，会提示一次。文件名可以是 Unicode、以 `-` 开头或隐藏文件（`.hidden.ans`）；名字只是 `.ans`、`..ans`、`...ans` 的文件会被拒绝，先改名。
 
-安装：把 `extras/mods/asciicn-wallpaper` 复制到 `~/.config/herdr-app/mods/`，然后在这套布局的设置里，把 **Home shows** 选成 asciicn wallpaper。它由 `scripts/update.sh` 负责更新，不会动你加的画。选图片在 macOS 上、以及装了 `zenity` 和 ImageMagick 的 Linux 上可用。没有文件选择框的平台（包括 Windows），把图片拖到 Home 上；那里的菜单只有 **Open wallpaper folder**。自带的画来自 asciicn，MIT 许可（`LICENSE-asciicn`）。
+安装：把 `extras/mods/asciicn-wallpaper` 复制到 `~/.config/herdr-app/mods/`，运行一次 `scripts/update.sh`，它会把 Wallpaper 加进这套布局的 **Home shows**；然后在 Herdr 的 Settings › Look 里选上它。它由 `scripts/update.sh` 负责更新，不会动你加的画。选图片在 macOS 上、以及装了 `zenity` 和 ImageMagick 的 Linux 上可用。没有文件选择框的平台（包括 Windows），把图片拖到 Home 上；那里的菜单只有 **Open wallpaper folder**。自带的画来自 asciicn，MIT 许可（`LICENSE-asciicn`）。
 
 ## 主题和设置
 

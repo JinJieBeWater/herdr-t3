@@ -4,6 +4,8 @@
 
 ## 2026-12-05
 
+- 需要 Herdr 0.1.19 或更新版本。
+- 布局的设置搬进了 Herdr 自己的 Settings：**After putting away** 和 **Home shows** 在 Settings › Look 顶部的 Herdr T3 卡片里。布局自己的设置窗口、侧栏底部的 sliders 按钮和 `cmd-shift-,` 都去掉了，`cmd-,` 打开 Settings。`scripts/update.sh` 会沿用你原来的选择，并删掉旧的 `cmd-shift-,` 绑定。Home shows 提供 Default、Terminal，装了 asciicn 壁纸并跑过更新后还有 Wallpaper；不再提供你自己的 mod。Inbox 还是 Lists 不再放在设置里，由 `cmd-shift-l` 切换。
 - 窗格右键菜单新增 **Rename pane**，和 Herdr 自带布局一样。你给窗格起的名字会用在卡片、列表、标签、窗格标题和 Go to 里，优先于 Pi 会话名和标签名；此时 agent 菜单里的 Rename 换成 Rename pane。名字留空即取消命名。之前在别的布局里给窗格起的名字，在这里不显示。
 - Herdr 窗口最小化、被完全挡住或在别的桌面时，Spaces 列表不再每 15 秒向 `hc` 询问机器状态，再次看到窗口时立即问一次。
 

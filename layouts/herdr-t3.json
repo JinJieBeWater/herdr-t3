@@ -6,6 +6,22 @@
   },
   "type": "row",
   "preview": "layouts/herdr-t3.svg",
+  "options": {
+    "after_away": {
+      "kind": "choice",
+      "label": "After putting away",
+      "description": "Where you land after settling, snoozing or dragging away the agent in view.",
+      "default": "home",
+      "choices": [{ "value": "home", "label": "Home" }, { "value": "next", "label": "Next card" }]
+    },
+    "home": {
+      "kind": "choice",
+      "label": "Home shows",
+      "description": "What fills Home: its own page, a terminal in your home folder, or an installed wallpaper.",
+      "default": "t3-home",
+      "choices": [{ "value": "t3-home", "label": "Default" }, { "value": "terminal", "label": "Terminal" }]
+    }
+  },
   "divider": { "width": 1, "color": "border" },
   "terminal_menu": "t3-menu",
   "floating": [

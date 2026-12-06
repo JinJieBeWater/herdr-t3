@@ -9,7 +9,6 @@ import { menuKeys, litProp, propsLit } from "./list.js";
 import { menuRow, menuHint, MENU_ROW } from "./menu-row.js";
 import { toggleLeft, sidebarParts } from "./sidebar.js";
 import { brand, BRAND_FIXED, BRAND_GAP } from "./brand.js";
-import { initSettings, settingsView } from "./settings.js";
 import { KEY, closedKey } from "./store.js";
 import { panelState, showPage, hidePanel, toggleWide, activateSurface, closeSurface, reviewRepo, layoutNode, REVIEW_STATUS } from "./panel.js";
 import { workFolder } from "./terminal-context.js";
@@ -44,7 +43,6 @@ export default class WorkspaceChrome extends View {
     this.brandNameW = 0;
     // The footer Undo notice's available width and measured text widths (unzoomed logical px).
     this.noticeW = null; this.noticeSummaryW = {}; this.noticeUndoW = {};
-    if (props()?.view === "settings") return initSettings(this, cx);
     stopsInit(this, cx);
     if (props()?.part?.startsWith("surface-")) {
       this.surfaceKeys = cx.focus_handle(); this.surfaceAt = propsLit(); this.reviewReason = "";
@@ -114,7 +112,6 @@ export default class WorkspaceChrome extends View {
   }
 
   render(cx) {
-    if (props()?.view === "settings") return settingsView(this);
     const t = theme();
     // Herdr draws again when a terminal's folder or the focus moves: that's when where the tab works can change.
     if (props()?.part?.startsWith("surface-") && props().part !== "surface-context") this.probeReview(cx);
@@ -170,7 +167,6 @@ export default class WorkspaceChrome extends View {
       return focusRoot(this, div().size_full().bg(t.chrome).px(8).pt(4).child(h_flex().h(32).gap(8).items_center()
         .child(h_flex().id("footer-buttons").flex_none().gap(GROUP_GAP).items_center()
           .child(button("settings", "mods/t3-chrome/icons/settings.svg", "Settings", () => run("app.settings"), "app.settings"))
-          .child(button("t3-settings", "mods/t3-chrome/icons/sliders-horizontal.svg", "Herdr T3 settings", () => run("t3-tabs.settings"), "t3-tabs.settings"))
           // Clean up: what closes and what still runs, in the dialog t3-tabs opens.
           .child(button("clean-up", "mods/t3-chrome/icons/trash-2.svg", "Clean up", () => run("t3-tabs.cleanup"), "t3-tabs.cleanup")))
         .child(noticeSlot)
@@ -181,7 +177,7 @@ export default class WorkspaceChrome extends View {
     }
     // As T3's: past the macOS window buttons (layout traffic_lights) the sidebar's toggle, where it stays with the sidebar hidden
     // (t3-tabs draws it there then, sidebar.js toggleLeft), then BRAND_GAP on Herdr's tile and name, then a place to drag the window. Which
-    // mode the sidebar shows is a setting (settings.js) and ⌘⇧L, not a button here.
+    // mode the sidebar shows is ⌘⇧L's (t3-tabs.sidebar), not a button here.
     const w = window(), zoom = settings().zoom || 1, left = toggleLeft(w, layout(), zoom);
     // One look always, as T3's (brand.js): a click goes Home. The name gets what's left past the inset, the right padding, the toggle,
     // BRAND_GAP and the rest of the button; short of room it gives way whole, never the tile or the toggle.

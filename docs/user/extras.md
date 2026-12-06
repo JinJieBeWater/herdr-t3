@@ -38,7 +38,7 @@ If Apply can't finish, the card stays open with the reason at its bottom: fix it
 
 Your pictures are `.ans` files in `~/.config/herdr-app/asciicn-wallpaper/`, the drawings made from your images. One you copy there from another Herdr appears in the switcher without a preview, covering Home; one you change there is drawn again, keeping its framing. Any other `.ans`, such as one exported from asciicn Studio, isn't shown: a notice says so once. Names may be Unicode, start with `-` or be hidden (`.hidden.ans`); files named only `.ans`, `..ans` or `...ans` are refused, so rename them first.
 
-Install: copy `extras/mods/asciicn-wallpaper` into `~/.config/herdr-app/mods/`, then pick asciicn wallpaper under **Home shows** in this layout's settings. `scripts/update.sh` updates it, and leaves what you added alone. Image selection is available on macOS, and on Linux with `zenity` and ImageMagick installed. Where no file picker is available (including Windows), drop the image on Home; there the menu has only **Open wallpaper folder**. The built-in pictures are asciicn's, MIT (`LICENSE-asciicn`).
+Install: copy `extras/mods/asciicn-wallpaper` into `~/.config/herdr-app/mods/` and run `scripts/update.sh` once, which adds Wallpaper to this layout's **Home shows**; then pick it in Herdr's Settings › Look. `scripts/update.sh` updates it, and leaves what you added alone. Image selection is available on macOS, and on Linux with `zenity` and ImageMagick installed. Where no file picker is available (including Windows), drop the image on Home; there the menu has only **Open wallpaper folder**. The built-in pictures are asciicn's, MIT (`LICENSE-asciicn`).
 
 ## Theme and settings
 

@@ -47,7 +47,7 @@ function fixture(width) {
     exec: async () => ({ code: 1, stdout: "" }), readTextFile: async () => null, watchFolder: () => new Promise(() => {}),
     window: () => ui.window, props: () => ({}), theme: () => theme,
     settings: () => ({ zoom: 1, ...ui.settings }), home: () => "/home/test",
-    layout: () => ({ ...ui.root, children: Object.values(slots) }), shared: key => state[key],
+    layout: () => ({ ...ui.root, children: Object.values(slots) }), layoutOptions: () => ({}), shared: key => state[key],
     setShared: (key, value) => { sharedWrites.push(key); state[key] = value; }, setAgentOrder: xs => orderWrites.push([...xs]),
     hc: (args) => { labelled.push([...args]); return Promise.resolve(hcAnswer(args)); }, notify: n => notifications.push(n),
     run: (name, args) => {
@@ -1822,7 +1822,7 @@ async function checkInbox() {
     fire(views[3].render(cx), "on_hover", true, cx); // A pane's buttons show while its header is hovered.
     for (const view of views) for (const n of walk(view.render(cx))) if (n.hoverStyle.text_color) assert.ok(!walk(n).some(c => c.kind === "svg"), `${n.key}: a hover style can't brighten its icon`);
     const rest = f.theme().dim, bright = f.theme().foreground;
-    for (const [view, id] of [[views[0], "sidebar-toggle"], [views[1], "t3-settings"], [views[7], "tab-new"], [views[4], "space-new"], [views[5], "ag-sort"]]) {
+    for (const [view, id] of [[views[0], "sidebar-toggle"], [views[1], "clean-up"], [views[7], "tab-new"], [views[4], "space-new"], [views[5], "ag-sort"]]) {
       const color = () => find(view.render(cx), id).style.text_color;
       assert.equal(color(), rest, `${id} at rest`);
       fire(find(view.render(cx), id), "on_hover", true, cx);
@@ -2305,7 +2305,7 @@ async function checkInbox() {
       if (node) assert.equal(node.style.tab_index, undefined, `${id} takes no keyboard from a terminal when pressed`);
     }
     f.state["t3.focus"] = "on";
-    for (const [view, id] of [[ag, "ag-t0"], [ag, "ag-sort"], [ag, "fold-t0"], [sp, "space-s0"], [sp, "space-new"], [footer, "settings"], [footer, "t3-settings"], [brand, "sidebar-toggle"], [brand, "home"], [tabs, "tab-b0"]])
+    for (const [view, id] of [[ag, "ag-t0"], [ag, "ag-sort"], [ag, "fold-t0"], [sp, "space-s0"], [sp, "space-new"], [footer, "settings"], [footer, "clean-up"], [brand, "sidebar-toggle"], [brand, "home"], [tabs, "tab-b0"]])
       assert.equal(find(view.render(cx), id).style.tab_index, 0, `${id} is a stop`);
     assert.equal(find(f.load("t3-tabs", { part: "end" }).render(cx), "tab-new").style.tab_index, 0);
     // Tab's × and the pin come with the keyboard, as with the pointer.
@@ -3030,45 +3030,6 @@ async function checkInbox() {
     };
     assert.deepEqual(drawn("t3-spaces", ["spaces", "panes"]), { spaces: 1, panes: 1 }, "Spaces, with a machine's heading and its +");
     assert.deepEqual(drawn("t3-agents", ["layout"]), { layout: 1 }, "Agents: where the sidebar is, for publishing and for the reveal");
-  }
-
-  // Settings' Sidebar section: what the sidebar shows, Inbox or Lists, as ⌘⇧L switches it. Read from the layout each time, not
-  // kept in t3.settings, so the key, the palette and this row can't disagree.
-  {
-    const f = fixture(256), view = f.load("t3-chrome", { view: "settings" });
-    f.slots["sidebar-lists"] = { id: "sidebar-lists", active: "inbox" };
-    let root = view.render(cx);
-    assert.ok(find(root, "st-s-home") && find(root, "st-s-sidebar"), "Home and Sidebar in the nav");
-    assert.ok(find(root, "st-afterAway") && !find(root, "st-sidebarShows"), "Home's rows first");
-    fire(find(root, "st-s-sidebar"), "on_click", {}, cx);
-    root = view.render(cx);
-    assert.ok(!find(root, "st-afterAway"), "a section at a time");
-    assert.ok(strings(find(root, "st-sidebarShows")).includes("Inbox"), "the mode shown");
-    fire(find(find(root, "st-sidebarShows-popup"), "st-sidebarShows"), "on_click", {}, cx);
-    fire(find(find(view.render(cx), "st-sidebarShows-popup").style.content, "st-sidebarShows-lists"), "on_click", {}, cx);
-    assert.deepEqual(f.calls.pop(), ["layout.select", { stack: "sidebar-lists", child: "lists" }], "picking Lists shows Lists");
-    f.slots["sidebar-lists"].active = "lists";
-    assert.ok(strings(find(view.render(cx), "st-sidebarShows")).includes("Lists"), "what the layout has, read again");
-    // Its hint names the key the bindings give, which keys.json can change, in this platform's words; with none bound, none.
-    const scope = f.scopes.get("t3-chrome"), bound = scope.keys, about = () => strings(view.render(cx)).find(s => s.startsWith("The Inbox"));
-    assert.equal(about(), "The Inbox, or the Spaces and Agents lists.", "no key bound, none named");
-    scope.keys = () => [{ section: "layout:herdr-t3", keys: "cmd-alt-l", action: "t3-tabs.sidebar" }];
-    assert.equal(about(), `The Inbox, or the Spaces and Agents lists. ${scope.keyOf("t3-tabs.sidebar")} switches it too.`, "rebound, the hint follows");
-    scope.keys = bound;
-    fire(find(view.render(cx), "st-s-home"), "on_click", {}, cx);
-    assert.ok(find(view.render(cx), "st-afterAway"), "and back to Home");
-  }
-
-  // Settings offers as Home the mods whose mod.json says "home": true, the layout's page first as Default, then Terminal;
-  // a folder with no or a broken mod.json is passed over.
-  {
-    const f = fixture(256), view = f.load("t3-chrome", { view: "settings" }), scope = f.scopes.get("t3-chrome");
-    const files = { "t3-home": { title: "Home", home: true }, notes: { title: "Notes", home: true }, "t3-tabs": { title: "Tabs" }, broken: "{" };
-    scope.appHome = () => "/app";
-    scope.exec = async (cmd, args) => { assert.deepEqual(plain([cmd, args]), ["ls", ["/app/mods"]]); return { code: 0, stdout: [...Object.keys(files), "bare"].join("\n") + "\n" }; };
-    scope.readTextFile = async (file) => { const m = files[file.split("/").at(-2)]; return m === undefined ? null : typeof m === "string" ? m : JSON.stringify(m); };
-    await scope.findHomeMods(view, cx);
-    assert.deepEqual(plain(view.homeMods), [["t3-home", "Default"], [null, "Terminal"], ["notes", "Notes"]]);
   }
 
   {

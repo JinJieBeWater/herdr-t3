@@ -77,9 +77,9 @@ _Avoid_: 稍后提醒、mute
 收起当前查看的 agent 后的落脚点，一个不属于任何 Project 的隐形 space，里面只放一样东西（一个 mod 或一个 shell），不放 agent。
 _Avoid_: dashboard、首页
 
-**Settings**（布局设置）：
-布局自己的设置页，和 Herdr 的 Settings 分开；只收因人而异的偏好。
-_Avoid_: preferences、config、T3 settings
+**Layout options**（布局选项）：
+布局在 Herdr 的 Settings › Look 里的选项（After putting away、Home shows），只收因人而异的偏好。布局没有自己的设置页。
+_Avoid_: preferences、config、T3 settings、Layout Settings
 
 **Go to**：
 `cmd-p` 打开的跳转面板，每个窗格一行。

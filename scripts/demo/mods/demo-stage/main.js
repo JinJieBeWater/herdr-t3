@@ -24,11 +24,6 @@ export default class Stage extends View {
           const actions = shared(KEY.actions);
           if (actions?.list.some(a => a.id === arg)) setShared(KEY.actions, { ...actions, last: arg });
         }
-        if (name === "setting") {
-          const [key, value] = arg.split("=");
-          setShared("t3.settings", { ...shared("t3.settings"), [key]: value });
-          if (key === "homeMod") run("t3-tabs.home-mod");
-        }
       }
     });
   }

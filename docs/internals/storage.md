@@ -9,10 +9,11 @@
 | 存在哪里 | 放什么 | 谁看得到 | 留多久 | 例子 |
 |---|---|---|---|---|
 | 终端标签 | 某个终端（agent）自己的事实 | 每个窗口、每台机器 | 和终端一样长 | `settled`、`snoozed`（不带前缀，是取名规则的例外，不像 `herdr.seen`、`pi.session`） |
-| 共享状态 `shared()` | 本机几个 mod 共用的数据 | 本机所有 mod、所有窗口 | 重启后保留 | `t3.pins`、`t3.settings` |
+| 共享状态 `shared()` | 本机几个 mod 共用的数据 | 本机所有 mod、所有窗口 | 重启后保留 | `t3.pins`、`t3.projects` |
 | `localStorage` | 一个 mod 自己的界面状态（折叠、筛选、收纳区开合） | 只有这个 mod 副本 | 重启后保留 | Inbox 的 `scope`、`settled.open` |
 | 内存 | 本次运行的记忆 | 只有这个 mod 副本 | 重启就没了 | `navigation.js` 的 `trail`、`lastIn`、`fresh` |
 | 布局文件 | Herdr 没有命令能改的布局字段 | Herdr | 直到下次更新覆盖 | `traffic_lights`、侧栏节点的 `min` |
+| 布局选项 | 人在 Settings › Look 选的偏好 | 读 `layoutOptions()` 的 mod | 更新也保留（`settings.json` 的 `layouts["herdr-t3"]`） | `after_away`、`home` |
 | 用户文件夹 | 用户放进来的文件，和由它们生成的缓存 | 读它的 mod，以及用户本人 | 直到用户删除 | `<appHome>/asciicn-wallpaper/*.ans` |
 
 - **终端标签**只经 `shared/labels.js` 的 `writeLabel` 写：它统一报错（`Couldn't update the agent`），返回是否写成；`quiet` 用于会重试的写入，只在第一次失败时提示。
@@ -61,7 +62,7 @@ Apply 保存时，在独占的 `.preview/save-<unique-id>` 写入文本（不超
 布局 mod（`mods/`）带数据的键都列在 `shared/store.js` 的 `KEY` 里，代码只写 `KEY.<名字>`，不写字面量；`extras/` 里的 mod 按同一取名规则管理自己的键；布局也要读的 `review.shown`、`review.status` 只在 `shared/panel.js` 命名一次（`REVIEW_SHOWN`、`REVIEW_STATUS`）。取名按写入方：
 
 - **`<mod>.<name>`**：只有一个 mod 写，其他 mod 可以读。`t3-tabs.home`、`t3-inbox.rows`。
-- **`t3.<name>`**：几个 mod 都写，或者属于整个布局。`t3.pins`、`t3.notice`、`t3.settings`。
+- **`t3.<name>`**：几个 mod 都写，或者属于整个布局。`t3.pins`、`t3.notice`、`t3.projects`。
 - `<name>` 用 lowerCamel：`t3.spaceIcons`、`t3.agentOrder`。
 
 两类按约定取名，不进 `KEY`：
@@ -73,10 +74,10 @@ Review 的树菜单也是本 mod 的原生 popup，复用 `shared/menus.js`：�
 
 ## 读写
 
-- 几个 mod 都要读写的数据，经 `shared/` 里的一个模块读写，默认值也写在那里：置顶经 `shared/pins.js`（`pinList`、`pin`、`unpin`、`putBack`、`prunePins`），布局设置经 `shared/layout-settings.js`，Undo 提示与撤销队列经 `shared/notice.js`（`rememberNotice`、`forgetNotice`、`undoNotice`）。所以 Pin 不管从哪里点，都会结束 Snooze，Inbox 和 Agents 都会清理已结束 agent 的置顶；Undo 不管从 Inbox 卡片、菜单还是快捷键触发，都共享同一队列、能合并同类操作并在隐藏侧栏时立即撤销。
+- 几个 mod 都要读写的数据，经 `shared/` 里的一个模块读写，默认值也写在那里：置顶经 `shared/pins.js`（`pinList`、`pin`、`unpin`、`putBack`、`prunePins`），布局选项经 `shared/layout-options.js`（只读，值由 Herdr 的 Settings 写），Undo 提示与撤销队列经 `shared/notice.js`（`rememberNotice`、`forgetNotice`、`undoNotice`）。所以 Pin 不管从哪里点，都会结束 Snooze，Inbox 和 Agents 都会清理已结束 agent 的置顶；Undo 不管从 Inbox 卡片、菜单还是快捷键触发，都共享同一队列、能合并同类操作并在隐藏侧栏时立即撤销。
 - 只有一个 mod 读写的键，在那个 mod 里写 `shared(KEY.x) ?? 默认值`；JSON 格式的 `localStorage` 统一经 `shared/store.js` 的 `readLocal` 容错读取。
 
-`t3.settings` 默认 `{ afterAway: "home", homeMod: "t3-home" }`，Terminal 存为 `homeMod: null`。`t3.projects` 存打开过的非 Home Space 的 Project 记录 `[{ machine, folder, name, named? }]`（不含未命名的本机 `~` 空间，即使其终端 `cd` 到其他目录也不记；当前活动的排最前，最多 50 条），由常驻的 `t3-tabs` 写入（内容未变不写），`t3-new-menu` 读取并在移除记住的项目时经 `shared/projects.js` 的 `forgetProject` 写回。`t3.notice` 只存展示元数据 `{ action, count, gen, shown, live, at }`，本次运行的撤销回调与定时器只留在 `globalThis.t3Notice`，不把撤销快照落盘。`t3-actions.actions` 是 `{ list: [{ id, name, command, icon, place, cwd? }], last }`，全局一份。`t3-inbox.rows`、`t3-agents.rows` 发布各自画出的 `{ order, view }`，供上／下 agent 键走同一顺序。重启保留 pins、settings、projects、每 space 面板、Home id、最近 pane（`t3-tabs.recent`，至多 30 个）和终端标签；最后看的 agent 和关闭历史只在内存里。
+布局选项默认 `after_away: "home"`、`home: "t3-home"`；`home: "terminal"` 在 `t3Options()` 里读成 `homeMod: null`。`t3.projects` 存打开过的非 Home Space 的 Project 记录 `[{ machine, folder, name, named? }]`（不含未命名的本机 `~` 空间，即使其终端 `cd` 到其他目录也不记；当前活动的排最前，最多 50 条），由常驻的 `t3-tabs` 写入（内容未变不写），`t3-new-menu` 读取并在移除记住的项目时经 `shared/projects.js` 的 `forgetProject` 写回。`t3.notice` 只存展示元数据 `{ action, count, gen, shown, live, at }`，本次运行的撤销回调与定时器只留在 `globalThis.t3Notice`，不把撤销快照落盘。`t3-actions.actions` 是 `{ list: [{ id, name, command, icon, place, cwd? }], last }`，全局一份。`t3-inbox.rows`、`t3-agents.rows` 发布各自画出的 `{ order, view }`，供上／下 agent 键走同一顺序。重启保留 pins、projects、每 space 面板、Home id、最近 pane（`t3-tabs.recent`，至多 30 个）和终端标签；最后看的 agent 和关闭历史只在内存里。
 
 `t3.homeShown` 是 Home 此刻显示的壁纸图 `{ path, w, h, right, top, opacity, home }`（Home 的逻辑像素，`right`、`top` 从 Home 的右上角量，`home` 是写入时的 Home id），只由 `asciicn-wallpaper` 写、`t3-tabs` 的 Home 行读，用来画同一张图在这一行的部分。壁纸每次渲染时写真正画出的那一层（还在加载的不写），只有某个字段变了才写。整台机器只有一份，pane mod 又不知道自己是哪个 pane，所以只有顶行读的那一个实例写：Home 正在显示，并且 Home 那个 tab 只放这一个壁纸 pane。拆开的 Home 里的两个壁纸、别的 tab 里的壁纸都不写；否则两个实例各写各的构图，每次写都让对方重绘，永远停不下来。旧值的防护在读的一方：只有 Home 那个 tab 只放一个 `asciicn-wallpaper` pane、并且 `home` 等于当前 Home id 时才画；重启后壁纸第一次渲染前读到的旧值，路径还在就是同一张图，不在就什么都不画。
 

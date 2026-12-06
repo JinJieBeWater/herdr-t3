@@ -6,6 +6,7 @@ src=$(cd "$(dirname "$0")/.." && pwd)
 app=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
 layout="$app/layouts/herdr-t3.json"
 keys="$app/keys.json"
+settings="$app/settings.json"
 
 # The checks run from the repo: they aren't sent, and -s lets --delete take an older update's copies.
 copy_mod() {
@@ -29,9 +30,11 @@ fi
 staging=
 layout_tmp=
 keys_tmp=
+settings_tmp=
 cleanup() {
   [ -z "$layout_tmp" ] || rm -f "$layout_tmp"
   [ -z "$keys_tmp" ] || rm -f "$keys_tmp"
+  [ -z "$settings_tmp" ] || rm -f "$settings_tmp"
   [ -z "$staging" ] || rm -rf "$staging"
   rmdir "$lock"
 }
@@ -62,26 +65,42 @@ snapshot() {
 # Validate and merge the snapshots before copying anything. A missing file has no saved choices.
 snapshot "$layout" "$staging/layout.old"
 snapshot "$keys" "$staging/keys.old"
+snapshot "$settings" "$staging/settings.old"
 layout_input="$staging/layout.old"
 keys_input="$staging/keys.old"
 [ -f "$layout_input" ] || layout_input="$staging/empty.json"
 [ -f "$keys_input" ] || keys_input="$staging/empty.json"
 require_object "$src/keys.json" "$src/keys.json"
 
-# The repo's bindings win in sections it owns. Keep the user's other bindings and report the differences.
-if ! jq -e --slurpfile new "$src/keys.json" '
+# The repo's bindings win in sections it owns. Keep the user's other bindings, except to commands the layout no longer has,
+# and report the differences.
+retired='["t3-tabs.settings"]'
+if ! jq -e --slurpfile new "$src/keys.json" --argjson retired "$retired" '
   reduce ($new[0] | to_entries[]) as $e (.; .[$e.key] = ((.[$e.key] // {}) + $e.value))
+  | map_values(if type == "object" then with_entries(select(.value | IN($retired[]) | not)) else . end)
 ' "$keys_input" > "$staging/keys.new"; then
   printf '%s\n' "cannot merge bindings, nothing changed: $keys" >&2
   exit 1
 fi
-key_changes=$(jq -r --slurpfile new "$src/keys.json" '
+key_changes=$(jq -r --slurpfile new "$src/keys.json" --argjson retired "$retired" '
   . as $old | $new[0] | to_entries[] | .key as $s | .value as $n | ($old[$s] // {}) | to_entries[]
   | .key as $k | .value as $v
-  | if $n | has($k) | not then "kept, not in the repo: \($k) = \($v) in \($s)"
+  | if ($n | has($k) | not) and ($v | IN($retired[])) then "removed, no longer a command: \($k) = \($v) in \($s)"
+    elif $n | has($k) | not then "kept, not in the repo: \($k) = \($v) in \($s)"
     elif $n[$k] != $v then "replaced: \($k) = \($v), now \($n[$k]) in \($s)"
     else empty end
 ' "$keys_input")
+
+# Once, and harmless again: the choices the layout's own settings dialog kept in shared.json become its options in Settings > Look
+#. Herdr's Settings writes a key whenever one is picked there, so a key already in settings.json wins.
+settings_input="$staging/settings.old"
+[ -f "$settings_input" ] || settings_input="$staging/empty.json"
+old_choices=$(jq -c '(."t3.settings"? // {}) as $s | {}
+  + (if $s.afterAway == "next" then { after_away: "next" } else {} end)
+  + (if ($s | has("homeMod")) and $s.homeMod != "t3-home" then { home: ($s.homeMod // "terminal") } else {} end)' "$app/shared.json" 2>/dev/null) || old_choices='{}'
+jq --argjson moved "$old_choices" 'if $moved == {} then . else .layouts["herdr-t3"] = ($moved + (.layouts["herdr-t3"]? // {})) end' "$settings_input" > "$staging/settings.new"
+settings_changed=false
+jq -e --slurpfile new "$staging/settings.new" '. == $new[0]' "$settings_input" >/dev/null || settings_changed=true
 
 # Stop on a competing save even though the updater lock excludes other updater processes.
 # $4 compares the snapshot with the file now: byte for byte unless given.
@@ -115,13 +134,16 @@ prepare_replacement() {
 }
 
 # Keep the theme, valid stack selections, focus ring color and blocks for installed extras.
+# An installed asciicn wallpaper is one of the choices for what Home shows.
 # The Review bar keeps its props and goes right before tabs-end. Its companion page goes in panel-body.
 review_extra=false
 theme_export=false
 if [ -d "$app/mods/pulls-review" ]; then review_extra=true; fi
 if [ -d "$app/mods/t3-theme-export" ]; then theme_export=true; fi
+wallpaper=false
+if [ -d "$app/mods/asciicn-wallpaper" ]; then wallpaper=true; fi
 require_object "$src/layouts/herdr-t3.json" "$src/layouts/herdr-t3.json"
-jq -e --slurpfile old "$layout_input" --argjson review_extra "$review_extra" --argjson theme_export "$theme_export" '
+jq -e --slurpfile old "$layout_input" --argjson review_extra "$review_extra" --argjson theme_export "$theme_export" --argjson wallpaper "$wallpaper" '
     $old[0] as $old
   | [$old | .. | objects | .focus? | objects | .color][0] as $c
   | ([$old | .. | objects | select((.id | strings) and .active) | {(.id): .active}] | add // {}) as $active
@@ -132,6 +154,7 @@ jq -e --slurpfile old "$layout_input" --argjson review_extra "$review_extra" --a
   | (if $review_extra and $review then (.. | objects | select(.id? == "tabs-row") | .children) |= ((map(.id) | index("tabs-end")) as $i | .[0:$i] + [$review] + .[$i:]) else . end)
   | (if $theme_export and $export then (.. | objects | select(.id? == "work") | .children) |= (. + [$export]) else . end)
   | (if $review_extra then (.. | objects | select(.id? == "panel-body") | .children) |= (. + [{ id: "review", type: "block", content: { mod: "review" } }]) else . end)
+  | (if $wallpaper then .options.home.choices += [{ value: "asciicn-wallpaper", label: "Wallpaper" }] else . end)
   | (.. | objects | select((.id | strings) and .type == "stack")) |= (
       $active[.id] as $choice | if $choice and any(.children[]?; .id == $choice) then .active = $choice else . end
     )' "$src/layouts/herdr-t3.json" > "$staging/layout.new"
@@ -166,6 +189,10 @@ layout_tmp=$(mktemp "$app/layouts/.herdr-t3-update.XXXXXX")
 keys_tmp=$(mktemp "$app/.herdr-t3-keys.XXXXXX")
 prepare_replacement "$staging/layout.new" "$staging/layout.old" "$layout_tmp"
 prepare_replacement "$staging/keys.new" "$staging/keys.old" "$keys_tmp"
+if [ "$settings_changed" = true ]; then
+  settings_tmp=$(mktemp "$app/.herdr-t3-settings.XXXXXX")
+  prepare_replacement "$staging/settings.new" "$staging/settings.old" "$settings_tmp"
+fi
 # One mod at a time: other t3-* folders in the app (yours, a test's) are left alone.
 for d in "$src"/mods/t3-*/; do copy_mod "$d" "$app/mods/$(basename "$d")/"; done
 # The Review extra (pulls-review and review): config.json is the person's own, so it is never shipped or deleted.
@@ -185,5 +212,10 @@ layout_tmp=
 check_unchanged "$keys" "$staging/keys.old" 'The layout JSON was also updated. Keys were not replaced.'
 mv "$keys_tmp" "$keys"
 keys_tmp=
+if [ "$settings_changed" = true ]; then
+  check_unchanged "$settings" "$staging/settings.old" 'The layout and keys were updated. Your Herdr T3 settings were not copied to Settings > Look.'
+  mv "$settings_tmp" "$settings"
+  settings_tmp=
+fi
 cp "$src/layouts/herdr-t3.svg" "$app/layouts/"
 if [ -n "$key_changes" ]; then printf '%s\n' "$key_changes"; fi

@@ -28,7 +28,7 @@ Herdr App 的一个安静、近似 T3 Code 的窗口，在 agent 越开越多时
 
 ### 侧栏框架
 
-品牌栏先给 macOS 窗口按钮留位置，接着照 T3 的侧栏开关放一个 28px 的隐藏侧栏按钮，隔 8（侧栏图标之间统一的间距）放 Herdr 的应用图标和暗色的 `Herdr`，图标和侧栏按钮的图标一样大，两者合起来是回 Home 的按钮；它只有一个样子，在 Home 和悬停时都不提亮，栏太窄时名字整个让出。侧栏隐藏时标签栏从同样的内边距开始，开关位置不动，只有图标；照 T3 收起的侧栏，标签前面不放别的东西，也没有品牌。这一行不报 agent 的状态：状态归侧栏，有 agent 需要人时由 Herdr 自己的通知提醒。品牌栏没有切模式按钮：用 `cmd-shift-l` 和布局设置在 Lists、Inbox 之间切换。窗口按钮挪到与这条栏的中线对齐；侧栏照 T3 不会窄过这一行，所以窗口窄时 `Herdr` 的末尾和下面 Inbox 筛选按钮的图标右边对齐。底栏的 32px 控件间隔 4px，依次是 Herdr Settings、布局设置（sliders）和 Clean up（trash），都是图标按钮。Clean up 运行 `t3-tabs.cleanup`，打开它的对话框。空位显示 Undo，下载好更新后多一个 `Update` 胶囊。规格：[sidebar](docs/internals/specs/sidebar.md)。
+品牌栏先给 macOS 窗口按钮留位置，接着照 T3 的侧栏开关放一个 28px 的隐藏侧栏按钮，隔 8（侧栏图标之间统一的间距）放 Herdr 的应用图标和暗色的 `Herdr`，图标和侧栏按钮的图标一样大，两者合起来是回 Home 的按钮；它只有一个样子，在 Home 和悬停时都不提亮，栏太窄时名字整个让出。侧栏隐藏时标签栏从同样的内边距开始，开关位置不动，只有图标；照 T3 收起的侧栏，标签前面不放别的东西，也没有品牌。这一行不报 agent 的状态：状态归侧栏，有 agent 需要人时由 Herdr 自己的通知提醒。品牌栏没有切模式按钮：用 `cmd-shift-l` 在 Lists、Inbox 之间切换。窗口按钮挪到与这条栏的中线对齐；侧栏照 T3 不会窄过这一行，所以窗口窄时 `Herdr` 的末尾和下面 Inbox 筛选按钮的图标右边对齐。底栏的 32px 控件间隔 4px，依次是 Herdr Settings 和 Clean up（trash），都是图标按钮。Clean up 运行 `t3-tabs.cleanup`，打开它的对话框。空位显示 Undo，下载好更新后多一个 `Update` 胶囊。规格：[sidebar](docs/internals/specs/sidebar.md)。
 
 ### Inbox
 
@@ -76,7 +76,7 @@ Review 用于 [pulls.review fork](https://github.com/JinJieBeWater/pulls.review/
 
 ### 弹层、对话框与 Home
 
-New 和 Go to 是顶部居中的弹层，宽 576px、圆角 16px，底部是键帽提示。New 和 Go to 的两行条目高 48px。菜单、提示和按钮照 [t3-tokens](docs/internals/t3-tokens.md)。Actions 编辑器和确认框宽 512、圆角 16；确认框的执行按钮在 Cancel 后，raised 底红字。布局设置照 Herdr 自己的 Settings 对话框（880×620）。规格：[dialogs](docs/internals/specs/dialogs.md)。
+New 和 Go to 是顶部居中的弹层，宽 576px、圆角 16px，底部是键帽提示。New 和 Go to 的两行条目高 48px。菜单、提示和按钮照 [t3-tokens](docs/internals/t3-tokens.md)。Actions 编辑器和确认框宽 512、圆角 16；确认框的执行按钮在 Cancel 后，raised 底红字。规格：[dialogs](docs/internals/specs/dialogs.md)。
 
 Home 的默认页面：正中 Next agent、Go to、New tab 三个带键帽的按钮，无名字或计数。Home 只放一个 mod（这个页面、壁纸）时，侧栏右边一直到窗口顶边都是 Home，用 Home 自己的底色，没有框：上面 40px 的 Home 行在侧栏隐藏时放开关、回 Home 的按钮，以及放在 `chrome` 圆角块里的 Undo 通知，并画出壁纸那张图在这一行的部分，让两处看起来是一张图。Home 是终端或拆分时，是一张带框、无标题的窗格，上面的标签栏没有面板开关，整行从 40 收成 8，除非要放窗口按钮或隐藏侧栏的控件。规格：[home](docs/internals/specs/home.md)。
 
@@ -92,7 +92,7 @@ Space 标记用 Project 的 favicon，没有则取名字首字母，颜色按名
 
 ### Inbox 与 Lists 的边界
 
-`cmd-shift-l` 在侧栏显示时切模式；照 T3 的侧栏快捷键，侧栏隐藏时它不起作用。布局设置的 Sidebar shows 显隐都能切，隐藏的侧栏保持隐藏。两个模式共享名字、pin 和 Settle/Snooze 的含义；注意力策略只在选中 Inbox 时生效，无论侧栏显隐：
+`cmd-shift-l` 在侧栏显示时切模式；照 T3 的侧栏快捷键，侧栏隐藏时它不起作用。两个模式共享名字、pin 和 Settle/Snooze 的含义；注意力策略只在选中 Inbox 时生效，无论侧栏显隐：
 
 | 规则 | Inbox | Lists |
 | --- | --- | --- |
@@ -161,22 +161,22 @@ Go to（`cmd-p`）列出所有 pane，最近的在前，打开时选中之前的
 
 Actions 全局一份。`▶` 重跑上次的动作，菜单运行另一个并设为主动作，齿轮编辑。动作有 Name、Command，可选 Folder 和图标，按 Run in（Tab、Right 或 Down：新标签或分屏）运行：`terminal.open { argv: ["sh", "-c", command], name, place, folder? }`，结束后 shell 保留。没填 Folder 时在聚焦终端的 cwd 运行，否则用 space 文件夹。
 
-### Home 与设置
+### Home 与布局选项
 
-收起当前查看的 agent（Settle、Snooze、拖动、划选）默认回 Home，下一步交给人决定；布局设置可改为走到下一张卡片。关闭当前查看的 agent 的整个标签仍回 Home。`cmd-shift-h` 或品牌栏的标记去 Home。
+收起当前查看的 agent（Settle、Snooze、拖动、划选）默认回 Home，下一步交给人决定；布局选项可改为走到下一张卡片。关闭当前查看的 agent 的整个标签仍回 Home。`cmd-shift-h` 或品牌栏的标记去 Home。
 
 Home 是按需创建、本机一个隐形 space，不属于任何 Project，各机器共用，只靠记住的 id 或确切名字 `Home\u200b` 认领，所有列表都不显示它。里面是一个 mod（默认 `t3-home`）或 shell；这个 shell 起了 agent，就原地变成普通 space，下次 Home 重新创建。
 
-布局设置（底栏 sliders 或 `cmd-shift-,`）分两页。Home 页恰好两项存下来的偏好；Sidebar 页只有 Sidebar shows（Inbox 或 Lists），和 `cmd-shift-l` 一样读取并切换布局自己的侧栏栈，不另存：
+布局没有自己的设置窗口。两项偏好是布局 JSON 里的 `options`，显示在 Herdr 的 Settings › Look，用 `layoutOptions()` 读；Inbox 还是 Lists 不算，它由 `cmd-shift-l` 切换：
 
-| 偏好 | 选择与作用 |
+| 选项 | 选择与作用 |
 | --- | --- |
-| After putting away | Home（默认）、Next card，作用于 Settle/Snooze/拖动/划选，不作用于关闭 |
-| Home shows | Default、Terminal、`mod.json` 声明 `"home":true` 的已装 mod；按 title 否则目录名排序，当前使用的即使不再自荐仍列出 |
+| After putting away（`after_away`） | Home（默认）、Next card，作用于 Settle/Snooze/拖动/划选，不作用于关闭 |
+| Home shows（`home`） | Default（`t3-home`）、Terminal；装了 asciicn wallpaper 并跑过更新后多一个 Wallpaper。改选后 Home 立即替换 |
 
 ### 可选 asciicn 壁纸 Home
 
-装 `extras/mods/asciicn-wallpaper` 并在 Home shows 选它，Home 就是一张静态、按主题上色的 ASCII 画。内置画来自 [asciicn](https://asciicn.dev)（MIT）。右下角的切换器在悬停时出现，可以换画、给当前画取景（按整个窗口取景，隐藏侧栏或展开标签行都不会让画移动），用 `+` 添加：选图片（Windows 上没有）或打开壁纸文件夹；把图片拖到 Home 上也行。新画打开取景卡：模式（Dots、Braille、Blocks、Quadrants）、Fill/Fit、缩放和 Apply/Cancel。Home 不会空白：上一张画一直留到下一张加载好，另一明暗的画在切换前就备好，等待超过 150ms 显示进度。规格：[wallpaper](docs/internals/specs/wallpaper.md)。
+装 `extras/mods/asciicn-wallpaper` 并在 Home shows 选 Wallpaper，Home 就是一张静态、按主题上色的 ASCII 画。内置画来自 [asciicn](https://asciicn.dev)（MIT）。右下角的切换器在悬停时出现，可以换画、给当前画取景（按整个窗口取景，隐藏侧栏或展开标签行都不会让画移动），用 `+` 添加：选图片（Windows 上没有）或打开壁纸文件夹；把图片拖到 Home 上也行。新画打开取景卡：模式（Dots、Braille、Blocks、Quadrants）、Fill/Fit、缩放和 Apply/Cancel。Home 不会空白：上一张画一直留到下一张加载好，另一明暗的画在切换前就备好，等待超过 150ms 显示进度。规格：[wallpaper](docs/internals/specs/wallpaper.md)。
 
 ### 键盘与焦点
 
@@ -197,7 +197,6 @@ Home 是按需创建、本机一个隐形 space，不属于任何 Project，各�
 | `cmd-w`、`ctrl-alt-shift-x` | `t3-tabs.close-tab` |
 | `cmd-shift-w`、`ctrl-alt-x` | `t3-tabs.close-pane` |
 | `cmd-shift-h` | `t3-tabs.home` |
-| `cmd-shift-,` | `t3-tabs.settings` |
 | `cmd-t`、`ctrl-alt-c` | `t3-tabs.new`，在 Home 或没有打开的 space 时开 New |
 | `ctrl-1…9`、`ctrl-alt-shift-1…9` | `t3-tabs.space:<n>`，不含 Home |
 | `cmd-alt-]`／`[`、`ctrl-alt-shift-]`／`[` | `t3-tabs.space-next/space-prev` |
@@ -254,7 +253,7 @@ sidebar、work、panel 列内部 `resizable:false`，外分隔线仍可拖。`sp
 
 ### 安装
 
-必需 mod 以真实文件安装（SVG 软链不加载），布局、SVG 和按 context 合并的 keys 放在 `HERDR_APP_HOME` 或 `~/.config/herdr-app`；用 `layout.switch {"name":"herdr-t3"}` 选中。`scripts/update.sh`（需要 `jq`、`rsync`）先验证已装的布局和 keys，替换自己的 mod，保留主题、focus、stack 选择、extra 块和 Review 的 `config.json`，只更新已装的 extras 和主题，合并 keys 时仓库优先并报告替换。设置、pins 和用户的壁纸都不在被替换的目录里。`scripts/sync.sh` 还会写已装目录和同级的独立仓库。
+必需 mod 以真实文件安装（SVG 软链不加载），布局、SVG 和按 context 合并的 keys 放在 `HERDR_APP_HOME` 或 `~/.config/herdr-app`；用 `layout.switch {"name":"herdr-t3"}` 选中。`scripts/update.sh`（需要 `jq`、`rsync`）先验证已装的布局和 keys，替换自己的 mod，保留主题、focus、stack 选择、extra 块和 Review 的 `config.json`，只更新已装的 extras 和主题，合并 keys 时仓库优先，删掉指向已退役命令的绑定，两者都会报告。装了壁纸扩展时给 Home shows 加上 Wallpaper，并把旧的 `t3.settings` 一次性写进 `settings.json`。选项的值、pins 和用户的壁纸都不在被替换的目录里。`scripts/sync.sh` 还会写已装目录和同级的独立仓库。
 
 可选 Review：复制 `extras/mods/pulls-review` 和 `extras/mods/review`，按其指引装配 `jin.review`，在 `panel-body` 末尾加 `review` 页（extra 存在后 update 会自动加页）。布局默认没有 Review 栏；可以自己在 `tabs-end` 前加一个 `review-bar` 块（`pulls-review`，`{block:"review-bar"}`），id 不要用 `review`。壁纸和主题导出（`extras/mods/t3-theme-export`，一个零高的 `work` 块，给 Pi 写 `~/.cache/herdr-app-theme.json`）也是可选；配置见 [extras 使用文档](docs/user/extras.zh-CN.md)。
 
@@ -264,7 +263,7 @@ mod 用 `spaces/panes/agents/terminals/focused/layout/settings/window/keys`、`r
 
 运行的程序：`hc`（`label`、`get`、`machine ls/rm/add`）；只读 `git`，带 `--no-optional-locks -c core.fsmonitor=false`；`sh`、`find`、`awk`、`base64`；`open`／`xdg-open`／`explorer`；壁纸另用 `osascript`／`zenity` 和 `sips`／ImageMagick；Review 用 `jin.review`。各界面的 spec 列出自己用的。
 
-终端事实写标签（`settled`、`snoozed`），跨 mod 的事实和偏好用共享状态，各副本自己的界面状态用 `localStorage`，导航和草稿只在内存。所有键、文件和写入规则以 [storage](docs/internals/storage.md) 为唯一出处；用它说的 `shared/` 模块（store、labels、pins、layout settings）。其他 mod 和脚本可调用的命令见 [tab-bar](docs/internals/specs/tab-bar.md#t3-tabs-commands)、[files](docs/internals/specs/files.md#commands) 和 [review](docs/internals/specs/review.md)。
+终端事实写标签（`settled`、`snoozed`），跨 mod 的事实用共享状态，偏好用布局选项，各副本自己的界面状态用 `localStorage`，导航和草稿只在内存。所有键、文件和写入规则以 [storage](docs/internals/storage.md) 为唯一出处；用它说的 `shared/` 模块（store、labels、pins、layout options）。其他 mod 和脚本可调用的命令见 [tab-bar](docs/internals/specs/tab-bar.md#t3-tabs-commands)、[files](docs/internals/specs/files.md#commands) 和 [review](docs/internals/specs/review.md)。
 
 ## 注意
 

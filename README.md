@@ -17,9 +17,9 @@ I'd worked this way in T3 Code: what's running stays out of sight, what needs me
 ## Features
 
 - **Inbox search** shows matching agents in a compact list. Use ↑ and ↓ to choose a result and Enter to open it.
-- **Inbox and Lists**: two sidebars, switched with `cmd-shift-l` or in Layout Settings. Inbox sorts agents by attention, with Settle, Snooze and Mark unread (putting an idle agent back to Done from its menu). **Settled** holds put-away agents, and **Filter by space** lists only spaces with Inbox entries or spaces already selected. Lists shows spaces and their agents.
+- **Inbox and Lists**: two sidebars, switched with `cmd-shift-l`. Inbox sorts agents by attention, with Settle, Snooze and Mark unread (putting an idle agent back to Done from its menu). **Settled** holds put-away agents, and **Filter by space** lists only spaces with Inbox entries or spaces already selected. Lists shows spaces and their agents.
 - **Switching spaces** brings the destination tab bar, terminal and saved right panel into view together, including when returning from Home.
-- **Home**: putting away the agent you're looking at lands on a quiet page, not the next card. What to look at next is yours to pick. Settings (`cmd-shift-,`) can make it go on to the next card instead, or make Home a terminal or a mod of your own.
+- **Home**: putting away the agent you're looking at lands on a quiet page, not the next card. What to look at next is yours to pick. Herdr's Settings › Look can make it go on to the next card instead, or make Home a terminal or the wallpaper.
 - **One name, one set of marks**: cards, lists, tabs and pane headers name each terminal the same way, and cards, lists and tabs share one set of status marks.
 - **Go to** (`cmd-p`): jump to any pane, agent or program, by its name. When recent panes change order, Enter follows the pane you selected.
 - **Clean up** (`cmd-shift-r` / `ctrl-alt-r`, or the trash can in the sidebar footer) reclaims what's finished without leaving Inbox: **Settled** agents and **Idle shells** appear in separate folded blocks you can close individually or all at once, and each program left behind, still running where no agent is at work any more, is a card you can go to or **Stop**.
@@ -36,7 +36,7 @@ Each in detail: [the guide](docs/user/guide.md).
 
 ## Install
 
-Requires Herdr 0.1.16 or newer.
+Requires Herdr 0.1.19 or newer.
 
 Ask your Herdr agent to add `herdr.dev/layouts/JinJieBeWater/herdr-t3`. By hand: copy `layouts/herdr-t3.json`, `layouts/herdr-t3.svg` and every `mods/t3-*` into `~/.config/herdr-app/`, and merge `keys.json` into yours.
 
@@ -61,7 +61,6 @@ Dragging, sweeping across rows, pins and the rest: [Everyday use](docs/user/guid
 | `cmd-p` | Go to any pane |
 | `cmd-shift-r` / `ctrl-alt-r` | Open Clean up |
 | `cmd-shift-h` | Go Home |
-| `cmd-shift-,` | The layout's settings |
 | `cmd-alt-b` | Show or hide the space panel, on the page last shown |
 | `cmd-shift-g` | Open Review, or close the panel showing it (Review extra) |
 | `cmd-t` | New tab here; at Home, pick the space first |
@@ -89,7 +88,7 @@ It checks your configuration and required mod entry points before copying files.
 - `t3-chrome`: on macOS, when the zoom changes, it rewrites the window button position in the installed `layouts/herdr-t3.json`, so the buttons stay on the brand bar's middle line; it also rewrites the sidebar's minimum width there, so the sidebar is never narrower than its top row.
 - `t3-files`, read-only, where the space is (on its machine): `git rev-parse`, `git status`, `git check-ignore` and `git ls-files` (with `--no-optional-locks`, so nothing is written under `.git`), `sh` to list a folder or, on another machine, to check a file's size and search paths, `find` outside Git, `base64` for another machine's images. It copies images it shows into `cache/t3-files/` and deletes them when it stops. Right-click, on macOS: Open, Reveal in Finder and Open with run `open`; Insert into agent terminal pastes into the tab's last active terminal through the clipboard, then puts your clipboard back.
 - `t3-spaces`, `t3-agents`, `t3-inbox`, `t3-tabs`, `t3-new-menu`, `t3-picker`, `t3-actions`: for each space's icon, `git rev-parse --show-toplevel`, `sh` file tests and `base64` where the space is (on its machine); a found icon is copied into `cache/t3-icons/`.
-- `t3-menu`: `git rev-parse` in a space's folder, on its machine, to tell a linked worktree from the repository's own checkout for its menu. `t3-chrome`, `t3-tabs` and `t3-files`: `git rev-parse --show-toplevel` in the folder the tab works in, on this machine, to know whether Review can read it. `t3-chrome`: `ls` of the installed `mods` folder, to list what Settings offers as Home.
+- `t3-menu`: `git rev-parse` in a space's folder, on its machine, to tell a linked worktree from the repository's own checkout for its menu. `t3-chrome`, `t3-tabs` and `t3-files`: `git rev-parse --show-toplevel` in the folder the tab works in, on this machine, to know whether Review can read it.
 
 The layout sends no telemetry. The optional Review extra uses its configured analysis service.
 

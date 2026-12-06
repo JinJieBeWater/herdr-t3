@@ -28,7 +28,7 @@ There is no title bar; terminal opacity is 0 and terminal padding `[8, 0]`. A pa
 
 ### Sidebar frame
 
-The brand bar leaves room for macOS's window buttons, then, as T3's sidebar trigger, a 28px button that hides the sidebar, then, 8 after it, the sidebar's one gap between icons, Herdr's app icon, as big as the sidebar button's icon, and a muted `Herdr` beside it, together a button that goes Home; it has one look, unlit at Home and on hover, and the name gives way whole when the bar is short. With the sidebar hidden the tab row starts at the same inset, so the toggle doesn't move; it is the icon alone and, as T3's collapsed sidebar, nothing else stands before the tabs: no brand. The row says nothing of the agents: their state is the sidebar's, and Herdr's own notice says when one needs the person. The brand bar has no mode button: `cmd-shift-l` and Layout Settings switch Lists and Inbox. The traffic lights are moved to sit centred on this bar, and, as T3's, the sidebar is never narrower than this bar's row, so in a narrow window `Herdr` ends where the Inbox filter button's icon below does. The footer holds Herdr Settings, Layout Settings (sliders), and Clean up (trash) in that order, 32px icon buttons 4px apart. Clean up runs `t3-tabs.cleanup`, which opens its dialog. The free space shows Undo, and a downloaded update adds an `Update` pill. Spec: [sidebar](docs/internals/specs/sidebar.md).
+The brand bar leaves room for macOS's window buttons, then, as T3's sidebar trigger, a 28px button that hides the sidebar, then, 8 after it, the sidebar's one gap between icons, Herdr's app icon, as big as the sidebar button's icon, and a muted `Herdr` beside it, together a button that goes Home; it has one look, unlit at Home and on hover, and the name gives way whole when the bar is short. With the sidebar hidden the tab row starts at the same inset, so the toggle doesn't move; it is the icon alone and, as T3's collapsed sidebar, nothing else stands before the tabs: no brand. The row says nothing of the agents: their state is the sidebar's, and Herdr's own notice says when one needs the person. The brand bar has no mode button: `cmd-shift-l` switches Lists and Inbox. The traffic lights are moved to sit centred on this bar, and, as T3's, the sidebar is never narrower than this bar's row, so in a narrow window `Herdr` ends where the Inbox filter button's icon below does. The footer holds Herdr Settings and Clean up (trash) in that order, 32px icon buttons 4px apart. Clean up runs `t3-tabs.cleanup`, which opens its dialog. The free space shows Undo, and a downloaded update adds an `Update` pill. Spec: [sidebar](docs/internals/specs/sidebar.md).
 
 ### Inbox
 
@@ -76,7 +76,7 @@ Review is for the [pulls.review fork](https://github.com/JinJieBeWater/pulls.rev
 
 ### Popups, dialogs and Home
 
-New and Go to are top-centred popups, 576px wide with a 16px radius and a footer of keycaps. New and Go to use 48px two-line rows. Menus, tooltips and buttons follow [t3-tokens](docs/internals/t3-tokens.md). The Actions editor and confirmations are 512px, radius 16; a confirmation's action is red text on a raised button, after Cancel. Layout Settings follows Herdr's own Settings dialog (880×620). Spec: [dialogs](docs/internals/specs/dialogs.md).
+New and Go to are top-centred popups, 576px wide with a 16px radius and a footer of keycaps. New and Go to use 48px two-line rows. Menus, tooltips and buttons follow [t3-tokens](docs/internals/t3-tokens.md). The Actions editor and confirmations are 512px, radius 16; a confirmation's action is red text on a raised button, after Cancel. Spec: [dialogs](docs/internals/specs/dialogs.md).
 
 Home's default page: centred Next agent, Go to and New tab buttons with keycaps, no names or counts. A Home of one mod (that page, the wallpaper) is the whole right side up to the window's top, in Home's own colour with no frame: a 40px Home row over it holds, with the sidebar hidden, the toggle, the Home button and the Undo notice on a `chrome` pill, and draws its part of the wallpaper's picture so the two read as one. A Terminal or split Home is one framed pane without a header, under a tab row with no panel toggle that folds from 40 to 8px unless it must hold window buttons or the hidden sidebar's controls. Spec: [home](docs/internals/specs/home.md).
 
@@ -92,7 +92,7 @@ Space marks are the Project's favicon, else the name's first letter in a name-ha
 
 ### Inbox versus Lists
 
-`cmd-shift-l` switches mode while the sidebar shows and, as T3's sidebar keys, does nothing while it is hidden; Layout Settings' Sidebar shows switches it either way, leaving a hidden sidebar hidden. Both modes share names, pins and what Settle and Snooze mean; attention rules apply only with Inbox selected, visible or hidden:
+`cmd-shift-l` switches mode while the sidebar shows and, as T3's sidebar keys, does nothing while it is hidden. Both modes share names, pins and what Settle and Snooze mean; attention rules apply only with Inbox selected, visible or hidden:
 
 | Rule | Inbox | Lists |
 | --- | --- | --- |
@@ -161,22 +161,22 @@ Go to (`cmd-p`) lists every pane, recent first, opening on the previous pane so 
 
 Actions are global. `▶` reruns the last action, its menu runs another and makes it primary, and a gear edits. An action has a Name, a Command, an optional Folder and icon, and Run in (Tab, Right or Down: a new tab or a split) via `terminal.open { argv: ["sh", "-c", command], name, place, folder? }`; the shell stays after it ends. Without a Folder it runs in the focused terminal's cwd, else the space folder.
 
-### Home and Settings
+### Home and layout options
 
-Putting away the viewed agent (Settle, Snooze, drag, sweep) goes Home by default, leaving the next choice to the person; Layout Settings can make it walk to the next card instead. Closing a viewed agent's whole tab still lands Home. `cmd-shift-h` or the brand bar's mark goes Home.
+Putting away the viewed agent (Settle, Snooze, drag, sweep) goes Home by default, leaving the next choice to the person; a layout option can make it walk to the next card instead. Closing a viewed agent's whole tab still lands Home. `cmd-shift-h` or the brand bar's mark goes Home.
 
 Home is one local hidden space, in no Project, shared across machines, created on demand, found only by its remembered id or the exact name `Home\u200b`, and left out of every list. It holds one mod (`t3-home` by default) or a shell; if that shell starts an agent, the space becomes an ordinary one in place and the next Home is fresh.
 
-Layout Settings (footer sliders or `cmd-shift-,`) has two pages. Home has exactly two stored preferences; Sidebar has Sidebar shows, Inbox or Lists, which reads and switches the layout's own sidebar stack as `cmd-shift-l` does and stores nothing:
+The layout has no settings window of its own. Its two preferences are `options` in the layout JSON, shown in Herdr's Settings › Look and read with `layoutOptions()`; Inbox or Lists is not one, as `cmd-shift-l` changes it:
 
-| Preference | Choices and effect |
+| Option | Choices and effect |
 | --- | --- |
-| After putting away | Home (default), Next card; applies to Settle/Snooze/drag/sweep, not closing |
-| Home shows | Default, Terminal, installed mods with `"home": true` in `mod.json`, sorted by title else folder name; include selected mod even if no longer self-offered |
+| After putting away (`after_away`) | Home (default), Next card; applies to Settle/Snooze/drag/sweep, not closing |
+| Home shows (`home`) | Default (`t3-home`), Terminal; Wallpaper too once the asciicn wallpaper is installed and the update has run. A change replaces Home at once |
 
 ### Optional asciicn wallpaper Home
 
-Installing `extras/mods/asciicn-wallpaper` and choosing it in Home shows makes Home a static, theme-coloured ASCII picture. Built-ins come from [asciicn](https://asciicn.dev) (MIT). A switcher at the bottom right, shown on hover, steps between pictures, frames the current one (against the window, so hiding the sidebar or unfolding the tab row moves nothing) and adds more through `+`: choose an image (not on Windows), or open the wallpaper folder; dropping an image on Home works too. A new picture opens a framing card with modes (Dots, Braille, Blocks, Quadrants), Fill/Fit, zoom and Apply/Cancel. Home never blanks: the last picture stays until the next has loaded, the other appearance's picture is ready before a light/dark switch, and waits over 150ms show progress. Spec: [wallpaper](docs/internals/specs/wallpaper.md).
+Installing `extras/mods/asciicn-wallpaper` and choosing Wallpaper in Home shows makes Home a static, theme-coloured ASCII picture. Built-ins come from [asciicn](https://asciicn.dev) (MIT). A switcher at the bottom right, shown on hover, steps between pictures, frames the current one (against the window, so hiding the sidebar or unfolding the tab row moves nothing) and adds more through `+`: choose an image (not on Windows), or open the wallpaper folder; dropping an image on Home works too. A new picture opens a framing card with modes (Dots, Braille, Blocks, Quadrants), Fill/Fit, zoom and Apply/Cancel. Home never blanks: the last picture stays until the next has loaded, the other appearance's picture is ready before a light/dark switch, and waits over 150ms show progress. Spec: [wallpaper](docs/internals/specs/wallpaper.md).
 
 ### Keyboard and focus
 
@@ -197,7 +197,6 @@ Every control is a Tab stop clicked by Enter or Space, with a 2px inset `accent`
 | `cmd-w`, `ctrl-alt-shift-x` | `t3-tabs.close-tab` |
 | `cmd-shift-w`, `ctrl-alt-x` | `t3-tabs.close-pane` |
 | `cmd-shift-h` | `t3-tabs.home` |
-| `cmd-shift-,` | `t3-tabs.settings` |
 | `cmd-t`, `ctrl-alt-c` | `t3-tabs.new` (New at Home or with no space open) |
 | `ctrl-1…9`, `ctrl-alt-shift-1…9` | `t3-tabs.space:<n>`, spaces excluding Home |
 | `cmd-alt-]` / `[`, `ctrl-alt-shift-]` / `[` | `t3-tabs.space-next` / `space-prev` |
@@ -254,7 +253,7 @@ Required mods: `t3-chrome`, `t3-spaces`, `t3-agents`, `t3-inbox`, `t3-tabs`, `t3
 
 ### Install
 
-Install the required mods as real files (symlinked SVGs don't load), the layout and its SVG, and context-merged keys under `HERDR_APP_HOME` or `~/.config/herdr-app`; select with `layout.switch {"name":"herdr-t3"}`. `scripts/update.sh` (needs `jq`, `rsync`) validates the installed layout and keys, replaces owned mods, keeps theme, focus and stack choices, extra blocks and Review's `config.json`, updates only extras and themes already installed, and merges keys with the repository winning, reporting replacements. Settings, pins and user wallpapers live outside replaced folders. `scripts/sync.sh` also writes the installed home and sibling standalone repositories.
+Install the required mods as real files (symlinked SVGs don't load), the layout and its SVG, and context-merged keys under `HERDR_APP_HOME` or `~/.config/herdr-app`; select with `layout.switch {"name":"herdr-t3"}`. `scripts/update.sh` (needs `jq`, `rsync`) validates the installed layout and keys, replaces owned mods, keeps theme, focus and stack choices, extra blocks and Review's `config.json`, updates only extras and themes already installed, and merges keys with the repository winning, dropping bindings to retired commands and reporting both. It adds Wallpaper to Home shows when that extra is installed, and copies the old `t3.settings` into `settings.json` once. Option values, pins and user wallpapers live outside replaced folders. `scripts/sync.sh` also writes the installed home and sibling standalone repositories.
 
 Optional Review: copy `extras/mods/pulls-review` and `extras/mods/review`, set up `jin.review` per its guide and append the `review` page to `panel-body` (update adds the page once the extra exists). The layout has no Review bar by default; one can be added as a `review-bar` block (`pulls-review`, `{block:"review-bar"}`) just before `tabs-end`, never with the id `review`. The wallpaper and the theme export (`extras/mods/t3-theme-export`, a zero-height `work` block writing `~/.cache/herdr-app-theme.json` for Pi) are opt-in too; [extras usage](docs/user/extras.md) covers setup.
 
@@ -264,7 +263,7 @@ Mods use `spaces/panes/agents/terminals/focused/layout/settings/window/keys`, `r
 
 Programs run: `hc` (`label`, `get`, `machine ls/rm/add`); read-only `git` with `--no-optional-locks -c core.fsmonitor=false`; `sh`, `find`, `awk`, `base64`; `open` / `xdg-open` / `explorer`; for the wallpaper `osascript` / `zenity` and `sips` / ImageMagick; for Review `jin.review`. Each surface's spec lists its own.
 
-Terminal facts are labels (`settled`, `snoozed`), cross-mod facts and preferences are shared state, per-copy UI is `localStorage`, navigation and drafts stay in memory. [storage](docs/internals/storage.md) is the single source for every key, file and write rule; use its `shared/` helpers (store, labels, pins, layout settings). Commands other mods and scripts can call are listed in the [tab bar](docs/internals/specs/tab-bar.md#t3-tabs-commands), [files](docs/internals/specs/files.md#commands) and [review](docs/internals/specs/review.md) specs.
+Terminal facts are labels (`settled`, `snoozed`), cross-mod facts are shared state, preferences are layout options, per-copy UI is `localStorage`, navigation and drafts stay in memory. [storage](docs/internals/storage.md) is the single source for every key, file and write rule; use its `shared/` helpers (store, labels, pins, layout options). Commands other mods and scripts can call are listed in the [tab bar](docs/internals/specs/tab-bar.md#t3-tabs-commands), [files](docs/internals/specs/files.md#commands) and [review](docs/internals/specs/review.md) specs.
 
 ## Watch out
 

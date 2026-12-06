@@ -360,7 +360,7 @@ export default class Inbox extends View {
     return { now, all, ps, sp, f, every, inView, inboxMode, scope, term, pins, wake, facts, ...fields, ...sections };
   }
 
-  // `cards` lead the rows, and say how many: the tab bar's Settle goes on to the next of them (t3.settings).
+  // `cards` lead the rows, and say how many: the tab bar's Settle goes on to the next of them (the layout's after_away option).
   publishRows(inboxMode, cards, rest, view, ordered) {
     if (!inboxMode) { this.agentOrder = null; return; }
     const drawn = { order: [...cards, ...rest].map((a) => a.address), view, cards: cards.length };

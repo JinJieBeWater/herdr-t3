@@ -33,7 +33,7 @@ assert.deepEqual(strings(icon), []);
 assert.deepEqual(tips.get("clean-up"), ["Clean up", { action: "t3-tabs.cleanup" }]);
 const buttons = find(render(), "footer-buttons");
 assert.equal(buttons.style.gap, 4);
-assert.deepEqual(buttons.items.map(button => button.key), ["settings", "t3-settings", "clean-up"]);
+assert.deepEqual(buttons.items.map(button => button.key), ["settings", "clean-up"]);
 
 saved["t3.notice"] = { gen: 1, at: now, action: "Settled", count: 3, shown: true, live: true };
 assert.ok(find(render(), "undo-notice-undo"));

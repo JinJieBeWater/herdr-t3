@@ -44,7 +44,7 @@ reject_preflight() {
 mkdir -p "$app/mods/t3-tabs" "$app/mods/mine" "$app/mods/pulls-review" "$app/layouts" "$app/themes"
 touch "$app/mods/t3-tabs/stale.js" "$app/mods/t3-tabs/check-old.cjs" "$app/mods/t3-tabs/jsconfig.json" "$app/mods/mine/main.js" "$app/themes/t3-code-dark.json"
 echo '{"open":"herdr"}' > "$app/mods/pulls-review/config.json"
-echo '{"global":{"a":"b"},"layout:herdr-t3":{"cmd-p":"old","cmd-x":"mine"}}' > "$app/keys.json"
+echo '{"global":{"a":"b"},"layout:herdr-t3":{"cmd-p":"old","cmd-x":"mine","cmd-shift-,":"t3-tabs.settings"}}' > "$app/keys.json"
 chmod 640 "$app/keys.json"
 review='{"id":"my-review","type":"block","size":{"px":0},"window_drag":true,"content":{"mod":"pulls-review","props":{"block":"my-review","toggle":false}}}'
 jq --argjson review "$review" '.theme = "win98" | (.. | objects | .focus? | objects | .color) = "accent"
@@ -91,7 +91,28 @@ EOF
 chmod +x "$tmp/no-stage-bin/mktemp" "$tmp/no-stage-bin/update"
 reject_preflight "$tmp/no-stage" 'cannot stage' 'an unstageable keys.json' "$tmp/no-stage-bin/update"
 
+# The old settings dialog's choices (shared.json) go to Settings > Look; one already picked there stays.
+echo '{"t3.settings":{"afterAway":"next","homeMod":"asciicn-wallpaper"}}' > "$app/shared.json"
+echo '{"zoom":2,"layouts":{"herdr-t3":{"after_away":"home"}}}' > "$app/settings.json"
+mkdir "$tmp/bad-settings"
+cp -R "$app/." "$tmp/bad-settings"
+echo '{' > "$tmp/bad-settings/settings.json"
+reject_preflight "$tmp/bad-settings" settings.json 'a broken settings.json'
+mkdir -p "$app/mods/asciicn-wallpaper"
+
 out=$(update)
+is '[.zoom, .layouts["herdr-t3"]]' "$app/settings.json" '[2,{"after_away":"home","home":"asciicn-wallpaper"}]'
+is '[.options.home.choices[].value] | join(",")' "$layout" t3-home,terminal,asciicn-wallpaper
+rm -rf "$app/mods/asciicn-wallpaper"
+cp "$app/settings.json" "$tmp/settings.before"
+update >/dev/null
+is '[.options.home.choices[].value] | join(",")' "$layout" t3-home,terminal
+ok cmp -s "$tmp/settings.before" "$app/settings.json"
+# With no settings.json yet (nothing changed in Herdr's Settings), the old choices still come over.
+mv "$app/settings.json" "$tmp/settings.kept"
+update >/dev/null
+is '.' "$app/settings.json" '{"layouts":{"herdr-t3":{"after_away":"next","home":"asciicn-wallpaper"}}}'
+mv "$tmp/settings.kept" "$app/settings.json"
 if [ "$(mode "$layout")" != 644 ] || [ "$(mode "$app/keys.json")" != 640 ]; then
   echo 'FAIL check-update: update changed layout or keys permissions'
   fail=1
@@ -119,6 +140,9 @@ is '.["layout:herdr-t3"]["cmd-x"]' "$app/keys.json" mine
 is '.["mod:t3-picker"]["cmd-w"]' "$app/keys.json" overlay.close
 case "$out" in *"replaced: cmd-p = old"*) ;; *) echo "FAIL check-update: no word of the replaced key"; exit 1 ;; esac
 case "$out" in *"kept, not in the repo: cmd-x = mine"*) ;; *) echo "FAIL check-update: no word of the kept key"; exit 1 ;; esac
+# A command the layout no longer has loses its binding, and says so.
+is '.["layout:herdr-t3"] | has("cmd-shift-,")' "$app/keys.json" false
+case "$out" in *"removed, no longer a command: cmd-shift-, = t3-tabs.settings"*) ;; *) echo "FAIL check-update: no word of the removed key"; exit 1 ;; esac
 
 # The Review extra's review is the space panel's page, after Files; no id twice.
 pages='[.. | objects | select(.id? == "panel-body") | .children[].id] | join(",")'
