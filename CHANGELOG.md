@@ -2,6 +2,10 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-12-10
+
+- Spaces also use `frontend/public/favicon.svg`, `.ico` or `.png` when no favicon is found in the usual locations.
+
 ## 2026-12-05
 
 - Requires Herdr 0.1.19 or newer.
