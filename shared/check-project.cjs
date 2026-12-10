@@ -96,6 +96,23 @@ const t = { background: "#000000", dim: "DIM" };
   assert.match(scanned[0], /git --no-optional-locks -c core\.fsmonitor=false rev-parse --show-toplevel/);
   assert.match(scanned[0], /for f in favicon\.svg favicon\.ico /, "the well-known places first, in T3's order");
   assert.deepEqual([[...scanned[1]], { ...scanned[2] }], [["/w/one/src"], { on: "vps" }], "its place, on the space's own machine");
+  const root = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "t3-project-"));
+  try {
+    const frontend = path.join(root, "frontend/public");
+    fs.mkdirSync(frontend, { recursive: true });
+    const { execFileSync } = require("node:child_process");
+    execFileSync("git", ["init", "-q", root]);
+    const hit = () => execFileSync("sh", ["-c", scanned[0], "sh", frontend], { encoding: "utf8" }).split("\0")[1];
+    assert.equal(hit(), "");
+    for (const ext of ["png", "ico", "svg"]) {
+      fs.writeFileSync(path.join(frontend, `favicon.${ext}`), "");
+      assert.equal(hit(), `frontend/public/favicon.${ext}`);
+    }
+    fs.writeFileSync(path.join(root, "favicon.png"), "");
+    assert.equal(hit(), "favicon.png", "an existing project favicon still wins");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
   assert.deepEqual([...runs[0][0]], ["public/brand/logo.svg", "brand/logo.svg"], "then the page's link, public/ first");
   assert.deepEqual({ ...runs[0][1] }, { cwd: "/w/one", on: "vps" }, "in the project's top, on the space's own machine");
   const [[at, bytes]] = written, icon = at.slice("/app/".length);

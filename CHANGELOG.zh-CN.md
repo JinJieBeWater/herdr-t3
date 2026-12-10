@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · 中文
 
+## 2026-12-10
+
+- 常用位置没有站点图标时，Space 现在也会查找 `frontend/public/` 下的 `favicon.svg`、`favicon.ico` 或 `favicon.png`。
+
 ## 2026-12-05
 
 - 需要 Herdr 0.1.19 或更新版本。

@@ -76,7 +76,7 @@ export function projectMark(mod, s, size, t, ps, follow) {
 const PLACES = ["favicon.svg", "favicon.ico", "favicon.png", "public/favicon.svg", "public/favicon.ico", "public/favicon.png",
   "app/favicon.ico", "app/favicon.png", "app/icon.svg", "app/icon.png", "app/icon.ico", "src/favicon.ico", "src/favicon.svg",
   "src/app/favicon.ico", "src/app/icon.svg", "src/app/icon.png", "assets/icon.svg", "assets/icon.png", "assets/logo.svg",
-  "assets/logo.png", ".idea/icon.svg"];
+  "assets/logo.png", ".idea/icon.svg", "frontend/public/favicon.svg", "frontend/public/favicon.ico", "frontend/public/favicon.png"];
 // Then the pages that may link one.
 const PAGES = ["index.html", "public/index.html", "app/routes/__root.tsx", "src/routes/__root.tsx", "app/root.tsx", "src/root.tsx", "src/index.html"];
 
