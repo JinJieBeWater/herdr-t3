@@ -4,7 +4,7 @@ English · [中文](CHANGELOG.zh-CN.md)
 
 ## 2026-12-10
 
-- Spaces also use `frontend/public/favicon.svg`, `.ico` or `.png` when no favicon is found in the usual locations.
+- A space whose app sits in a `web/` or `frontend/` folder shows that app's favicon: from its `public/` folder, the icon `web/index.html` links, or else Flutter's `web/favicon.png`.
 
 ## 2026-12-05
 

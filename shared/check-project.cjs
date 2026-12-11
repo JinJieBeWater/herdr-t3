@@ -102,12 +102,18 @@ const t = { background: "#000000", dim: "DIM" };
     fs.mkdirSync(frontend, { recursive: true });
     const { execFileSync } = require("node:child_process");
     execFileSync("git", ["init", "-q", root]);
-    const hit = () => execFileSync("sh", ["-c", scanned[0], "sh", frontend], { encoding: "utf8" }).split("\0")[1];
+    const scan = () => execFileSync("sh", ["-c", scanned[0], "sh", frontend], { encoding: "utf8" }).split("\0");
+    const hit = () => scan()[1];
     assert.equal(hit(), "");
     for (const ext of ["png", "ico", "svg"]) {
       fs.writeFileSync(path.join(frontend, `favicon.${ext}`), "");
       assert.equal(hit(), `frontend/public/favicon.${ext}`);
     }
+    fs.mkdirSync(path.join(root, "web/public"), { recursive: true });
+    fs.writeFileSync(path.join(root, "web/favicon.png"), "");
+    assert.deepEqual(scan().slice(1, 3), ["frontend/public/favicon.svg", "web/favicon.png"], "Flutter's default comes apart, for last");
+    fs.writeFileSync(path.join(root, "web/public/favicon.ico"), "");
+    assert.equal(hit(), "web/public/favicon.ico", "T3's places before ours");
     fs.writeFileSync(path.join(root, "favicon.png"), "");
     assert.equal(hit(), "favicon.png", "an existing project favicon still wins");
   } finally {
@@ -159,6 +165,33 @@ const t = { background: "#000000", dim: "DIM" };
     const [res] = await lookGood(null, ["/proj"]);
     assert.match(res, /^cache\/t3-icons\/[0-9a-f]{16}\.webp$/);
     assert.equal(wrote.length, 1);
+  }
+
+  // A page in a subfolder is a Vite root: an absolute href is in its public/, a relative one beside it. Flutter's default
+  // shows only when no page links an icon.
+  for (const [link, last, want] of [
+    [`<link rel="icon" href="/logo.svg">`, "", "web/public/logo.svg"],
+    [`<link rel="icon" href="logo.svg">`, "", "web/logo.svg"],
+    [`<link rel="icon" href="/logo.svg">`, "web/favicon.png", "web/public/logo.svg"],
+    ["", "web/favicon.png", "web/favicon.png"],
+  ]) {
+    const tried = [];
+    let encoded;
+    const { lookUpAll: look } = load({
+      appHome: () => "/app",
+      fs: { exists: async () => false, mkdir: async () => {}, writeFile: async () => {} },
+      readTextFile: async (p) => p === "/proj/web/index.html" ? link : null,
+      exec: async (cmd, args) => {
+        if (args[1].includes("rev-parse")) return { code: 0, stdout: `/proj\0\0${last}\0` };
+        if (args[1].startsWith("base64")) { encoded = args[3]; return { code: 0, stdout: Buffer.from("img").toString("base64") }; }
+        tried.push(...args.slice(3));
+        return { code: 0, stdout: args.includes(want) ? want : "" };
+      },
+    });
+    const [res] = await look(null, ["/proj"]);
+    assert.ok(res, `${link || "no link"}: found`);
+    assert.equal(encoded, want, `${link || "no link"} with ${last || "no fallback"}`);
+    if (link) assert.ok(tried.includes(want), `${want} among ${tried}`);
   }
 
   // Multiple mod copies share globalThis.t3ProjectLooked, and checks can reset it.

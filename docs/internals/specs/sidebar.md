@@ -34,7 +34,7 @@ The sidebar keeps two icon columns at its right edge, in Inbox and Lists alike: 
 
 ## Space marks
 
-- Prefer the favicon at the repository root of the space's current place: its first terminal's folder, else its original folder. Well-known favicon files first, then icon declarations in pages and routes; never `.icns`.
+- Prefer the favicon at the repository root of the space's current place: its first terminal's folder, else its original folder. Well-known favicon files first, then icon declarations in pages and routes, then Flutter's `web/favicon.png`, as T3's `ProjectFaviconResolver`; never `.icns`. `frontend/public/` is ours, last among the well-known files.
 - Drawn 16px, radius 25%.
 - Otherwise the name's first letter or digit, capitalised, bold mono at 8.25/16 of the mark, in one of T3's 18 colours picked by a hash of the name (Tailwind 400 on dark themes, 600 on light), on a 14% wash of that colour. No usable character: a folder icon.
 - Found icons are rechecked after ten minutes, missing ones after one.
