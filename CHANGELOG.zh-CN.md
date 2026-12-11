@@ -4,7 +4,7 @@
 
 ## 2026-12-10
 
-- 常用位置没有站点图标时，Space 现在也会查找 `frontend/public/` 下的 `favicon.svg`、`favicon.ico` 或 `favicon.png`。
+- 应用放在 `web/` 或 `frontend/` 子目录里的 space，会显示这个应用的 favicon：来自它的 `public/` 目录、`web/index.html` 链接的图标，都没有时用 Flutter 的 `web/favicon.png`。
 
 ## 2026-12-05
 
